@@ -278,18 +278,6 @@ home = f"""
             <div class="hero-actions"><a class="button button-accent" href="#contact">See where you rank, free <span>→</span></a><a class="text-link" href="#process">How it works <span>→</span></a></div>
             <p class="hero-note"><span class="spark">✦</span> Free growth audit · No long-term contracts</p>
           </div>
-          <div class="hero-visual" aria-hidden="true">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="search-card">
-              <div class="search-top"><span class="search-icon">⌕</span><span>plumber near me durban</span><span class="dots">•••</span></div>
-              <div class="result-line"></div><div class="result-line short"></div>
-              <div class="google-result"><div class="result-url">yourbusiness.co.za</div><strong>Your Business | Durban</strong><p>The first result your customers see when they search.</p><span class="result-badge">Page one, top spot</span></div>
-              <div class="result-line"></div><div class="result-line short"></div>
-            </div>
-            <div class="float-card rank-card"><span class="float-icon">↗</span><div><small>The goal</small><strong>Page one</strong></div></div>
-            <div class="float-card growth-card"><span class="float-icon">✦</span><div><small>The result</small><strong>More enquiries</strong></div></div>
-            <div class="scribble">be seen<br /><span>be chosen</span></div>
-          </div>
         </div>
       </section>
 
