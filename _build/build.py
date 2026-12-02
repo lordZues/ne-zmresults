@@ -116,6 +116,12 @@ def footer():
     <script src="script.js" defer></script>"""
 
 
+HEARD_OPTIONS = ["Google search", "Google Maps", "ChatGPT or another AI assistant", "Facebook", "Instagram", "LinkedIn", "A friend or colleague", "Other"]
+HEARD_FIELD = ('<label class="full"><span>How did you hear about us? <span class="optional">(optional)</span></span>'
+               '<select name="heard_about"><option value="">Choose one</option>'
+               + "".join(f"<option>{html.escape(o)}</option>" for o in HEARD_OPTIONS) + "</select></label>")
+
+
 def contact(eyebrow="Ready to grow?", title="Let's get your<br /><em>business seen.</em>",
             intro="Tell us a little about your business and we'll get back to you with a free growth audit.",
             preselect="SEO & Google rankings"):
@@ -144,6 +150,7 @@ def contact(eyebrow="Ready to grow?", title="Let's get your<br /><em>business se
             <label><span>Email <span class="optional">(optional)</span></span><input name="email" type="email" autocomplete="email" maxlength="160" /></label>
             <label class="full">What do you need help with?<select name="service">{opts}</select></label>
             <label class="full"><span>Your website or anything we should know <span class="optional">(optional)</span></span><textarea name="message" maxlength="2000"></textarea></label>
+            {HEARD_FIELD}
             <p class="form-status" role="alert"></p>
             <button class="button button-dark" type="submit">Request my free audit <span>→</span></button>
             <p class="form-note">No obligation. We'll only use your details to contact you about your audit.</p>
@@ -539,6 +546,7 @@ contact_page = f"""
             <label>Phone number<input name="phone" type="tel" autocomplete="tel" required maxlength="30" inputmode="tel" /></label>
             <label class="full">What is your query about?<select name="service">{topic_opts}</select></label>
             <label class="full">Your message<textarea name="message" required maxlength="2000" rows="6" placeholder="Tell us how we can help…"></textarea></label>
+            {HEARD_FIELD}
             <p class="form-status" role="alert"></p>
             <button class="button button-dark" type="submit">Send my query <span>→</span></button>
             <p class="form-note">We'll only use your details to respond to your query.</p>

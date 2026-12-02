@@ -85,6 +85,7 @@ async function saveLead(request, env) {
     service: clean(data.service, 80),
     message: clean(data.message, 2000),
     source_page: clean(data.source_page, 200),
+    heard_about: clean(data.heard_about, 80),
   };
 
   const errors = [];
@@ -104,11 +105,11 @@ async function saveLead(request, env) {
   }
 
   await env.DB.prepare(
-    `INSERT INTO leads (name, business_name, phone, email, service, message, source_page, ip_country, ip_hash)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO leads (name, business_name, phone, email, service, message, source_page, ip_country, ip_hash, heard_about)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   ).bind(
     lead.name, lead.business_name, lead.phone, lead.email || null, lead.service || null,
-    lead.message || null, lead.source_page || null, request.cf?.country || null, ipHash || null
+    lead.message || null, lead.source_page || null, request.cf?.country || null, ipHash || null, lead.heard_about || null
   ).run();
 
   return json({ ok: true });
@@ -159,7 +160,7 @@ async function adminPage(url, env) {
       <td class="muted">${esc(formatDate(r.created_at))}</td>
       <td><strong>${esc(r.name)}</strong><br><span class="muted">${esc(r.business_name)}</span></td>
       <td><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a><br><a class="wa" href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a>${r.email ? `<br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ''}</td>
-      <td>${esc(r.service || '')}${r.message ? `<div class="msg">${esc(r.message)}</div>` : ''}<div class="muted small">${esc(r.source_page || '')}</div></td>
+      <td>${esc(r.service || '')}${r.message ? `<div class="msg">${esc(r.message)}</div>` : ''}${r.heard_about ? `<div class="small">Heard via: ${esc(r.heard_about)}</div>` : ''}<div class="muted small">${esc(r.source_page || '')}</div></td>
       <td><form method="post" action="/admin/leads/${r.id}"><select name="status" onchange="this.form.submit()">${opts}</select><noscript><button>Save</button></noscript></form></td>
     </tr>`;
   }).join('');
@@ -208,9 +209,9 @@ async function updateLead(request, env, id, url) {
 
 async function leadsCsv(env) {
   const { results = [] } = await env.DB.prepare(
-    'SELECT id, created_at, status, name, business_name, phone, email, service, message, source_page, ip_country FROM leads ORDER BY id DESC'
+    'SELECT id, created_at, status, name, business_name, phone, email, service, message, source_page, heard_about, ip_country FROM leads ORDER BY id DESC'
   ).all();
-  const cols = ['id', 'created_at', 'status', 'name', 'business_name', 'phone', 'email', 'service', 'message', 'source_page', 'ip_country'];
+  const cols = ['id', 'created_at', 'status', 'name', 'business_name', 'phone', 'email', 'service', 'message', 'source_page', 'heard_about', 'ip_country'];
   const cell = (v) => {
     let s = v == null ? '' : String(v);
     if (/^[=+\-@]/.test(s)) s = "'" + s; // stop spreadsheet formula injection

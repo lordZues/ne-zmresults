@@ -73,6 +73,7 @@
           email: data.email || '—',
           'About': data.service,
           Message: data.message || '—',
+          'Heard about us via': data.heard_about || '—',
           'Sent from page': 'zmresults.co.za' + data.source_page,
         }),
       }).then((r) => { if (!r.ok) throw new Error('email ' + r.status); return true; }), 12000);
