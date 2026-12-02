@@ -206,7 +206,7 @@ def page(filename, title, description, body, active="", schema=None, noindex=Fal
 
 
 def faq_html(items):
-    return "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in items)
+    return "".join(f'<div class="faq-item"><h3>{html.escape(q)}</h3><p>{a}</p></div>' for q, a in items)
 
 
 def faq_schema(items):
@@ -272,8 +272,8 @@ home = f"""
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Digital marketing agency · Durban</p>
-            <h1 class="hero-title">Not on page one?<br /><span>Your competitors are.</span></h1>
+            <p class="eyebrow">SEO · Google Ads · Social media · Websites</p>
+            <h1 class="hero-title">Marketing agency in Durban.<br /><span>Not on page one? Your competitors are.</span></h1>
             <p class="hero-lead">Right now, someone in Durban is searching Google for exactly what you sell, and calling whoever shows up first. If that isn't you, those customers are going straight to your competitors. We get your business onto page one so the calls come to you.</p>
             <div class="hero-actions"><a class="button button-accent" href="#contact">See where you rank, free <span>→</span></a><a class="text-link" href="#process">How it works <span>→</span></a></div>
             <p class="hero-note"><span class="spark">✦</span> Free growth audit · No long-term contracts</p>
@@ -334,7 +334,7 @@ def service_page(file, crumb, title, desc, eyebrow, h1, lead, intro_lead, intro_
       </div></section>
 
       <section class="section"><div class="container split">
-        <div class="prose"><p class="lead">{intro_lead}</p>{intro_body}</div>
+        <div class="prose"><p class="lead">{intro_lead}</p>{intro_body}<p>We work with businesses across Durban and nearby, including <a href="marketing-agency-umhlanga.html">Umhlanga</a>, <a href="marketing-agency-ballito.html">Ballito</a>, <a href="marketing-agency-pinetown.html">Pinetown</a> and <a href="marketing-agency-pietermaritzburg.html">Pietermaritzburg</a>.</p></div>
         <div class="fit-box"><h3>A good fit if you…</h3><ul class="check-list">{fit_html}</ul></div>
       </div></section>
 
@@ -363,11 +363,11 @@ def service_page(file, crumb, title, desc, eyebrow, h1, lead, intro_lead, intro_
 service_page(
     "seo-durban.html", "SEO",
     "SEO Durban | Get Your Business on Page One of Google | ZM Results",
-    "Local SEO for Durban businesses. We optimise your website and Google Business Profile so customers who are ready to buy find you first. 90-Day Growth Plan from R15 000.",
-    "SEO in Durban", "Get on page one.<br /><span>Stay there.</span>",
+    "Local SEO for Durban businesses. We optimise your website and Google Business Profile so ready-to-buy customers find you first. 90-day plan: R15 000.",
+    "Local SEO", "SEO in Durban.<br /><span>Get on page one. Stay there.</span>",
     "Local SEO for Durban businesses that want more calls, enquiries and walk-ins from people already searching for what they sell.",
     "Most people never scroll past the first page of Google. If you're not there, your competitors get the call.",
-    "<p>We make your business easier for Google to understand and easier for customers to choose: a faster, clearer website, a strong Google Business Profile, content that matches what Durban customers actually search for, and steady reputation building.</p><p>Our flagship <a href='/#pricing'>90-Day Google Growth Plan</a> packages all of this for a one-time R15 000.</p>",
+    "<p>We make your business easier for Google to understand and easier for customers to choose: a faster, clearer website, a strong Google Business Profile, content that matches what Durban customers actually search for, and steady reputation building.</p><p>Our flagship <a href='/#pricing'>90-Day Google Growth Plan</a> packages all of this for a one-time R15 000. Comparing quotes? Our guide on <a href='how-much-does-seo-cost-south-africa.html'>what SEO costs in South Africa</a> explains what drives the price.</p>",
     ["Serve customers in Durban or greater eThekwini", "Get most of your work from calls, WhatsApps or walk-ins", "Have a website that isn't bringing in enquiries", "Want growth you own, not just paid clicks"],
     [("⌕", "SEO audit & roadmap", "A full review of your site, rankings and competitors, turned into a prioritised plan."),
      ("◉", "Google Business Profile", "Set up, optimised and kept active so you show up in the map pack and \"near me\" searches."),
@@ -388,7 +388,7 @@ service_page(
     "social-media-management-durban.html", "Social media",
     "Social Media Management Durban | Content & Posting | ZM Results",
     "Social media management for Durban businesses: content planning, design, captions, posting and engagement on Facebook, Instagram and more.",
-    "Social media management in Durban", "Stay visible.<br /><span>Stay top of mind.</span>",
+    "Content & posting", "Social media management in Durban.<br /><span>Stay top of mind.</span>",
     "Consistent, on-brand social media that keeps your business in front of local customers — without you having to think about what to post.",
     "Customers check your socials before they call. An empty or outdated page costs you trust.",
     "<p>We plan, create and publish content that shows off your work, answers customer questions and gives people a reason to choose you. You approve the plan; we handle the rest.</p><p>Social works best alongside <a href='seo-durban.html'>SEO</a>: Google brings people to you, and your socials help convince them.</p>",
@@ -412,10 +412,10 @@ service_page(
     "google-ads-durban.html", "Google Ads",
     "Google Ads Management Durban | Leads From Paid Search | ZM Results",
     "Google Ads management for Durban businesses. Campaigns built to reach people searching for your services, with conversion tracking and ongoing optimisation.",
-    "Google Ads in Durban", "Show up today.<br /><span>Get leads this week.</span>",
+    "Paid search", "Google Ads in Durban.<br /><span>Get leads this week.</span>",
     "Google Ads put your business at the top of search results right now — in front of Durban customers already looking for what you offer.",
     "SEO takes time. Google Ads can start bringing enquiries as soon as your campaign is live.",
-    "<p>We build tightly targeted campaigns around high-intent searches, write ads that earn the click, and track every call and form so you know exactly what you're getting for your budget.</p><p>Many clients use ads for fast leads while <a href='seo-durban.html'>SEO</a> builds long-term visibility.</p>",
+    "<p>We build tightly targeted campaigns around high-intent searches, write ads that earn the click, and track every call and form so you know exactly what you're getting for your budget.</p><p>Many clients use ads for fast leads while <a href='seo-durban.html'>SEO</a> builds long-term visibility. Not sure what to spend? Read <a href='how-much-to-spend-on-google-ads.html'>how to set a starting Google Ads budget</a>.</p>",
     ["Need enquiries quickly", "Have tried Google Ads and wasted budget", "Want to know exactly which ads bring in leads", "Serve a clear local area"],
     [("↗", "Campaign setup", "Account structure, keywords, locations and schedules built around your best customers."),
      ("✎", "Ad copy", "Clear, compelling ads with the right extensions — call, location and more."),
@@ -437,10 +437,10 @@ service_page(
     "website-design-durban.html", "Website design",
     "Website Design Durban | New Sites & Upgrades | ZM Results",
     "Website design and upgrades for Durban businesses: fast, mobile-friendly sites built to rank on Google and turn visitors into calls and enquiries.",
-    "Website design in Durban", "A website that<br /><span>works for you.</span>",
+    "New sites & upgrades", "Website design in Durban.<br /><span>A site that works for you.</span>",
     "New websites and upgrades for Durban businesses: fast, mobile-friendly and built from day one to show up on Google and turn visitors into enquiries.",
     "Most visitors decide within seconds whether to stay, call or leave. Your website should make that decision easy.",
-    "<p>We design clear, fast websites that work properly on phones, explain what you do in plain language and make it effortless to call, WhatsApp or send an enquiry. Every site is built with <a href='seo-durban.html'>SEO</a> in mind from the start, so it's ready to rank instead of needing to be fixed later.</p><p>Already have a website? We can upgrade it, improving speed, design, mobile layout and the path to an enquiry, without starting from scratch.</p>",
+    "<p>We design clear, fast websites that work properly on phones, explain what you do in plain language and make it effortless to call, WhatsApp or send an enquiry. Every site is built with <a href='seo-durban.html'>SEO</a> in mind from the start, so it's ready to rank instead of needing to be fixed later.</p><p>Already have a website? We can upgrade it, improving speed, design, mobile layout and the path to an enquiry, without starting from scratch. Budgeting for a new site? See <a href='how-much-does-a-website-cost-south-africa.html'>what a website costs in South Africa</a>.</p>",
     ["Don't have a website yet, or aren't proud of your current one", "Get visitors but very few enquiries", "Have a site that's slow or hard to use on a phone", "Want a site you can grow with SEO and Google Ads"],
     [("✎", "Custom design", "A clean, professional design built around your brand, logo and colours, not a generic template."),
      ("☎", "Built to convert", "Clear calls to action, click-to-call and WhatsApp buttons, and enquiry forms that land in your inbox."),
@@ -461,7 +461,7 @@ service_page(
     "chatbot-ai-integration-durban.html", "Chatbots & AI",
     "Chatbot & AI Integration Durban | ZM Results",
     "Chatbots and AI assistants for Durban businesses: answer customer questions on your website or WhatsApp and capture leads, even after hours.",
-    "Chatbot & AI integration", "Answer every enquiry.<br /><span>Even after hours.</span>",
+    "Website & WhatsApp chatbots", "Chatbots & AI in Durban.<br /><span>Answer every enquiry, even after hours.</span>",
     "We add chatbots and AI assistants to your website and WhatsApp, so customers get quick answers and you don't miss leads while you're busy or closed.",
     "When a customer can't get a quick answer, many simply move on to the next business.",
     "<p>A well-built chatbot answers common questions straight away (services, hours, areas you cover, how to book) and then collects the customer's details so you can follow up. It doesn't replace you. It makes sure nobody slips through the cracks while you're on a job, in a meeting or asleep.</p><p>We set it up around your real business information, test it carefully, and make it easy for customers to reach a real person. Chatbots work best alongside a strong <a href='website-design-durban.html'>website</a> and <a href='seo-durban.html'>SEO</a> that bring visitors in.</p>",
@@ -487,7 +487,7 @@ hub = f"""
       <section class="page-hero"><div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Services</span></nav>
         <p class="eyebrow">Services</p>
-        <h1>Marketing that<br /><span>moves business.</span></h1>
+        <h1>Marketing services in Durban.<br /><span>Marketing that moves business.</span></h1>
         <p class="hero-lead">From page-one SEO and high-intent Google Ads to websites that convert and chatbots that answer after hours, we help Durban businesses get seen and chosen by the right customers.</p>
       </div></section>
       <section class="section"><div class="container"><div class="service-detail-grid">
@@ -499,7 +499,7 @@ hub = f"""
       </div></div></section>
       {cta_band("Start with clarity", "Not sure what your business needs?", "Book a free growth audit and we'll identify the best opportunities for your business.")}
       {contact(eyebrow="Let's talk", title="Ready to get<br /><em>more visible?</em>", intro="Contact ZM Results in Durban and let's plan your next growth move.", preselect="Everything / not sure yet")}"""
-urls.append(page("services.html", "Marketing Services Durban | ZM Results",
+urls.append(page("services.html", "Marketing Services Durban | SEO, Google Ads, Social Media & Websites | ZM Results",
                  "Explore ZM Results services in Durban: SEO and Google rankings, social media management and Google Ads management.",
                  hub, active="services", schema=[breadcrumb_schema("Services", "services.html")]))
 
@@ -545,7 +545,7 @@ contact_page = f"""
           </form>
         </div>
       </section>"""
-urls.append(page("contact.html", "Contact Us | ZM Results Digital Marketing Durban",
+urls.append(page("contact.html", "Contact ZM Results | Digital Marketing Agency Durban | Free Growth Audit",
                  "Contact ZM Results in Durban. Send us your question about SEO, social media or Google Ads and we'll be in contact with you soon.",
                  contact_page, active="contact", schema=[breadcrumb_schema("Contact", "contact.html"),
                  {"@type": "ContactPage", "url": BASE + "/contact.html", "about": {"@id": BASE + "/#business"}}]))
@@ -646,7 +646,7 @@ AREAS = [
     },
     {
         "slug": "marketing-agency-pietermaritzburg.html", "town": "Pietermaritzburg", "nav": "Pietermaritzburg",
-        "title": "Marketing Agency Pietermaritzburg | ZM Results",
+        "title": "Marketing Agency Pietermaritzburg | SEO & Google Ads | ZM Results",
         "desc": "Digital marketing for Pietermaritzburg and Midlands businesses: local SEO, Google Business Profile, social media management and Google Ads from ZM Results.",
         "h1": "Marketing agency<br /><span>for Pietermaritzburg.</span>",
         "lead": "We help Pietermaritzburg and Midlands businesses get found on Google, build trust on social media and turn searches into customers.",
@@ -756,7 +756,7 @@ POSTS = [
 <h2>7. Keep your details consistent everywhere</h2>
 <p>Your business name, address and phone number should be identical on your website, Facebook page and directories like Yellow Pages SA, Brabys and Cylex. Inconsistent details confuse Google and can hold your ranking back.</p>
 <h2>The bottom line</h2>
-<p>A well-run Google Business Profile is free and is often the fastest way for a local business to get more calls. If you'd like us to check yours, <a href="#contact">request a free growth audit</a> and we'll show you exactly what to improve.</p>""",
+<p>A well-run Google Business Profile is free and is often the fastest way for a local business to get more calls. It's also the heart of <a href="seo-durban.html">local SEO in Durban</a>. If you'd like us to check yours, <a href="#contact">request a free growth audit</a> and we'll show you exactly what to improve.</p>""",
     },
     {
         "slug": "how-to-get-more-google-reviews.html",
@@ -786,7 +786,7 @@ POSTS = [
 <h2>6. Show your reviews off</h2>
 <p>Share your best reviews on social media and mention your rating on your website. Social proof works everywhere, not just on Google.</p>
 <h2>Need help?</h2>
-<p>Building a reliable review system is part of every SEO project we run. <a href="#contact">Get a free growth audit</a> and we'll show you how your reviews compare with your local competitors. You might also like our <a href="google-business-profile-guide.html">Google Business Profile guide</a>.</p>""",
+<p>Building a reliable review system is part of every <a href="seo-durban.html">local SEO project</a> we run. <a href="#contact">Get a free growth audit</a> and we'll show you how your reviews compare with your local competitors. You might also like our <a href="google-business-profile-guide.html">Google Business Profile guide</a>.</p>""",
     },
     {
         "slug": "seo-vs-google-ads.html",
@@ -1004,14 +1004,14 @@ def post_page(p):
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="blog.html">Blog</a> / <span>{html.escape(p["title"])}</span></nav>
         <p class="eyebrow">Marketing tips</p>
         <h1 class="post-title">{html.escape(p["title"])}</h1>
-        <p class="post-meta">By ZM Results · <time datetime="{p["date"]}">{nice_date(p["date"])}</time> · {p["read"]}</p>
+        <p class="post-meta">By Zusakhe Mazibu, founder of ZM Results · <time datetime="{p["date"]}">{nice_date(p["date"])}</time> · {p["read"]}</p>
       </div></section>
       <section class="section"><div class="container"><article class="post">{p["body"]}</article></div></section>
       {cta_band("Free growth audit", "Want us to check your business?", "We'll show you how you currently appear on Google and the quickest ways to win more local customers.")}
       {contact(eyebrow="Get in touch", title="Let's get your<br /><em>business seen.</em>")}"""
     schema = [
         {"@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
-         "author": {"@type": "Organization", "name": "ZM Results", "url": BASE + "/"}, "publisher": {"@id": BASE + "/#business"},
+         "author": {"@type": "Person", "name": "Zusakhe Mazibu", "jobTitle": "Founder", "worksFor": {"@id": BASE + "/#business"}, "url": BASE + "/"}, "publisher": {"@id": BASE + "/#business"},
          "image": BASE + "/og-image.png", "mainEntityOfPage": f"{BASE}/{p['slug']}"},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
@@ -1039,7 +1039,8 @@ urls.append(page("blog.html", "Marketing Tips Blog for Local Businesses | ZM Res
                  {"@type": "Blog", "name": "ZM Results marketing tips", "url": BASE + "/blog.html", "publisher": {"@id": BASE + "/#business"}}]))
 
 # ---------------- SITEMAP + FAVICON ----------------
-sm = "\n".join(f"  <url><loc>{u}</loc><lastmod>2026-11-11</lastmod></url>" for u in urls)
+post_dates = {f"{BASE}/{p['slug']}": p.get("updated", p["date"]) for p in POSTS}
+sm = "\n".join(f"  <url><loc>{u}</loc><lastmod>{post_dates.get(u, '2026-11-11')}</lastmod></url>" for u in urls)
 (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
 (SITE / "CNAME").write_text("zmresults.co.za\n")
 print("built:", sorted(p.name for p in SITE.iterdir()))
