@@ -8,8 +8,9 @@
     "directory": "./",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    // Send form submissions and the admin page to the Worker code; everything else is served as static files
-    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+    // Every request goes through the Worker first, so it can redirect www and http to https://zmresults.co.za;
+    // the Worker then handles the form API and admin page and serves everything else as static files
+    "run_worker_first": true
   },
   "d1_databases": [
     {
