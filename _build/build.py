@@ -19,6 +19,7 @@ LINKEDIN_URL = "https://www.linkedin.com/in/zusakhe-mazibu-55b72037a"  # owner's
 LINKEDIN_COMPANY_URL = "https://www.linkedin.com/company/zm-results/"  # ZM Results company page
 FACEBOOK_URL = "https://www.facebook.com/ZMResults"  # ZM Results Facebook page
 INSTAGRAM_URL = "https://www.instagram.com/zm_results/"  # ZM Results Instagram
+ONE_LINER = "ZM Results helps Durban and KZN small businesses get found on Google and win more customers."  # the one sentence used the same everywhere (site, Business Profile, listings)
 
 BUSINESS = {
     "@type": "ProfessionalService",
@@ -27,7 +28,9 @@ BUSINESS = {
     "url": BASE + "/",
     "telephone": PHONE_TEL,
     "email": EMAIL,
-    "description": "Digital marketing for Durban businesses: SEO, social media management and Google Ads.",
+    "description": ONE_LINER,
+    "foundingDate": "2023",
+    "founder": {"@id": BASE + "/about.html#zusakhe"},
     "address": {"@type": "PostalAddress", "addressLocality": "Durban", "addressRegion": "KwaZulu-Natal", "addressCountry": "ZA"},
     "areaServed": [{"@type": "City", "name": n} for n in ["Durban", "Umhlanga", "Ballito", "Pinetown", "Pietermaritzburg"]],
     "priceRange": "R",
@@ -55,6 +58,7 @@ def header(active=""):
           {link("social-media-management-durban.html", "Social media", "social")}
           {link("google-ads-durban.html", "Google Ads", "ads")}
           {link("/#pricing", "Pricing", "pricing")}
+          {link("about.html", "About", "about")}
           {link("blog.html", "Blog", "blog")}
           {link("contact.html", "Contact", "contact")}
           <a class="button button-dark nav-cta" href="#contact">Get your free audit</a>
@@ -69,7 +73,7 @@ def footer():
         <div class="footer-top">
           <div>
             <a class="brand" href="/"><span class="brand-mark"><img src="logo-icon.svg" alt="" width="30" height="25" /></span><span class="brand-name">ZM <em>Results</em></span></a>
-            <p>Digital marketing for Durban businesses. We help good local businesses get found, get trusted and get chosen.</p>
+            <p>{ONE_LINER}</p>
           </div>
           <div>
             <h4>Services</h4>
@@ -96,6 +100,7 @@ def footer():
           <div>
             <h4>Contact</h4>
             <ul>
+              <li><a href="about.html">About ZM Results</a></li>
               <li><a href="contact.html">Send us a query</a></li>
               <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
               <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></li>
@@ -313,7 +318,7 @@ home = f"""
 
       <section class="pricing section" id="pricing"><div class="container pricing-grid"><div><p class="eyebrow">Our flagship offer</p><h2>First page<br /><em>in 90 days.</em></h2><p>Our most popular package for businesses ready to be seen and chosen more often.</p><ul class="check-list"><li>Complete SEO audit &amp; strategy</li><li>Local SEO &amp; Google Business Profile</li><li>Website optimisation</li><li>Content &amp; keyword strategy</li><li>Monthly reporting &amp; support</li></ul></div><div class="price-box"><p class="price-label">90-Day Google Growth Plan</p><div class="price">R15 000</div><span class="once">one-time investment · no monthly retainer</span><div class="price-divider"></div><p>Get the visibility your business deserves. Start your journey to page one today.</p><a class="button button-accent" href="#contact" data-service="90-Day Google Growth Plan">Claim your growth plan <span>→</span></a><small>Limited spaces available each month.</small></div></div></section>
 
-      <section class="about section" id="about"><div class="container about-grid"><div><p class="eyebrow">Why ZM Results?</p><h2>We don't just<br /><em>do marketing.</em></h2></div><div><p class="about-lead">We help good businesses become the obvious choice.</p><p>Based in Durban, ZM Results is a results-focused digital marketing company built for local businesses that want to grow. We believe marketing should be simple, honest and tied to real business outcomes.</p><p>You'll deal directly with the person doing the work, get plain-language reports every month, and always know what we're doing and why.</p><a class="text-link" href="#contact">Meet your growth partner <span>→</span></a></div></div></section>
+      <section class="about section" id="about"><div class="container about-grid"><div><p class="eyebrow">Why ZM Results?</p><h2>We don't just<br /><em>do marketing.</em></h2></div><div><p class="about-lead">We help good businesses become the obvious choice.</p><p>Based in Durban, ZM Results is a results-focused digital marketing company built for local businesses that want to grow. We believe marketing should be simple, honest and tied to real business outcomes.</p><p>You'll deal directly with the person doing the work, get plain-language reports every month, and always know what we're doing and why.</p><a class="text-link" href="about.html">Meet the founder <span>→</span></a></div></div></section>
 
       <section class="faq section" id="faq"><div class="container"><div class="section-head centered"><p class="eyebrow">Questions</p><h2>Good to <em>know.</em></h2></div><div class="faq-list">{faq_html(home_faq)}</div></div></section>
 
@@ -509,6 +514,72 @@ hub = f"""
 urls.append(page("services.html", "Marketing Services Durban | SEO, Google Ads, Social Media & Websites | ZM Results",
                  "Explore ZM Results services in Durban: SEO and Google rankings, social media management and Google Ads management.",
                  hub, active="services", schema=[breadcrumb_schema("Services", "services.html")]))
+
+# ---------------- ABOUT ----------------
+about_faq = [
+    ("Who runs ZM Results?", "ZM Results was founded by Zusakhe Mazibu, who leads the work for every client. You deal directly with the person doing the work."),
+    ("When was ZM Results started?", "ZM Results was started in 2023 in Durban."),
+    ("Where is ZM Results based, and which areas do you cover?", "We're based in Durban and work with businesses across KwaZulu-Natal, including Umhlanga, Ballito, Pinetown and Pietermaritzburg."),
+    ("Do I have to sign a long-term contract?", "No. There are no long-term contracts. Our flagship 90-Day Google Growth Plan is a once-off R15 000, with no monthly retainer."),
+    ("How do I start?", "Ask for a free growth audit. We look at how your business shows up on Google today and tell you where the biggest opportunities are, with no obligation to buy."),
+]
+about = f"""
+      <section class="page-hero"><div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>About</span></nav>
+        <p class="eyebrow">About ZM Results</p>
+        <h1>Giving local businesses<br /><span>a fighting chance.</span></h1>
+        <p class="hero-lead">{ONE_LINER} We were founded in Durban in 2023 by Zusakhe Mazibu, and we do the marketing work for you.</p>
+        <div class="hero-actions"><a class="button button-accent" href="#contact">Get your free audit <span>→</span></a><a class="text-link" href="#story">Our story <span>→</span></a></div>
+      </div></section>
+
+      <section class="section" id="story"><div class="container split">
+        <div class="prose">
+          <p class="lead">Big companies have whole marketing teams. The local business down the road usually has the owner, after hours.</p>
+          <p>Zusakhe Mazibu started ZM Results in 2023 to change that. In his words: “I wanted to give the local guy a fighting chance, so that he can have more customers, just like the big major companies.”</p>
+          <p>That is still the whole idea. When someone in Durban searches Google for what you sell, your business should be one of the first they find, trust and call, not only the big names with big budgets.</p>
+          <p>We do the work for you: <a href="seo-durban.html">local SEO</a> and your Google Business Profile, <a href="google-ads-durban.html">Google Ads</a>, <a href="social-media-management-durban.html">social media management</a>, <a href="website-design-durban.html">website design</a>, and <a href="chatbot-ai-integration-durban.html">chatbots for your website and WhatsApp</a>.</p>
+        </div>
+        <div class="fit-box" id="zusakhe"><h3>ZM Results at a glance</h3><ul class="check-list">
+          <li>Founded in 2023 by Zusakhe Mazibu</li>
+          <li>Based in Durban, KwaZulu-Natal</li>
+          <li><span>Serving Durban, <a href="marketing-agency-umhlanga.html">Umhlanga</a>, <a href="marketing-agency-ballito.html">Ballito</a>, <a href="marketing-agency-pinetown.html">Pinetown</a> and <a href="marketing-agency-pietermaritzburg.html">Pietermaritzburg</a></span></li>
+          <li>Done-for-you marketing for small and growing businesses</li>
+          <li>No long-term contracts</li>
+          <li>Free growth audit for new clients</li>
+        </ul><p style="margin-top:18px"><a href="{LINKEDIN_URL}" target="_blank" rel="noopener" style="color:var(--lime)">Connect with Zusakhe on LinkedIn →</a></p></div>
+      </div></section>
+
+      <section class="process section" style="background:var(--paper-dark)"><div class="container">
+        <div class="section-head centered"><p class="eyebrow">How we work</p><h2>Simple, honest,<br /><em>tied to results.</em></h2></div>
+        <div class="steps">
+          <article><span>01</span><h3>You deal with the doer</h3><p>You talk directly to the person doing the work, not an account manager passing messages along.</p></article>
+          <article><span>02</span><h3>Plain-language reports</h3><p>Every month you see what we did, what moved and what comes next, without the jargon.</p></article>
+          <article><span>03</span><h3>No lock-in</h3><p>No long-term contracts. The <a href="/#pricing">90-Day Google Growth Plan</a> is a once-off R15 000.</p></article>
+          <article><span>04</span><h3>Audit first</h3><p>We start with a free growth audit, so you know where you stand before you spend anything.</p></article>
+        </div>
+      </div></section>
+
+      <section class="clients section"><div class="container">
+        <div class="section-head centered"><p class="eyebrow">Who we work with</p><h2>Local businesses<br /><em>across industries.</em></h2><p class="section-intro">From attorneys and logistics companies to contractors and repair shops.</p></div>
+        <ul class="client-grid">{CLIENT_TILES}</ul>
+      </div></section>
+
+      <section class="reviews section"><div class="container">
+        <div class="section-head centered"><p class="eyebrow">Client reviews</p><h2>What our clients<br /><em>say about us.</em></h2></div>
+        <div class="review-grid">{TESTIMONIAL_CARDS}</div>
+        <div class="reviews-actions"><a class="button button-dark" href="{MAPS_URL}" target="_blank" rel="noopener">Read all our Google reviews <span>→</span></a></div>
+      </div></section>
+
+      <section class="faq section"><div class="container"><div class="section-head centered"><p class="eyebrow">Questions</p><h2>About <em>ZM Results</em></h2></div><div class="faq-list">{faq_html(about_faq)}</div></div></section>
+
+      {contact(eyebrow="Free growth audit", title="Let's give your business<br /><em>a fighting chance.</em>")}"""
+urls.append(page("about.html", "About ZM Results | Durban Digital Marketing Agency, Founded 2023",
+                 "ZM Results helps Durban and KZN small businesses get found on Google and win more customers. Founded in 2023 by Zusakhe Mazibu.",
+                 about, active="about", schema=[
+                     {"@type": "AboutPage", "url": BASE + "/about.html", "name": "About ZM Results", "about": {"@id": BASE + "/#business"}},
+                     {"@type": "Person", "@id": BASE + "/about.html#zusakhe", "name": "Zusakhe Mazibu", "jobTitle": "Founder",
+                      "worksFor": {"@id": BASE + "/#business"}, "url": BASE + "/about.html", "sameAs": [LINKEDIN_URL]},
+                     breadcrumb_schema("About", "about.html"), faq_schema(about_faq)]))
 
 # ---------------- CONTACT / QUERIES ----------------
 query_topics = ["General question", "SEO & Google rankings", "Social media management", "Google Ads",
@@ -1012,14 +1083,14 @@ def post_page(p):
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="blog.html">Blog</a> / <span>{html.escape(p["title"])}</span></nav>
         <p class="eyebrow">Marketing tips</p>
         <h1 class="post-title">{html.escape(p["title"])}</h1>
-        <p class="post-meta">By Zusakhe Mazibu, founder of ZM Results · <time datetime="{p["date"]}">{nice_date(p["date"])}</time> · {p["read"]}</p>
+        <p class="post-meta">By <a href="about.html">Zusakhe Mazibu</a>, founder of ZM Results · <time datetime="{p["date"]}">{nice_date(p["date"])}</time> · {p["read"]}</p>
       </div></section>
       <section class="section"><div class="container"><article class="post">{p["body"]}</article></div></section>
       {cta_band("Free growth audit", "Want us to check your business?", "We'll show you how you currently appear on Google and the quickest ways to win more local customers.")}
       {contact(eyebrow="Get in touch", title="Let's get your<br /><em>business seen.</em>")}"""
     schema = [
         {"@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
-         "author": {"@type": "Person", "name": "Zusakhe Mazibu", "jobTitle": "Founder", "worksFor": {"@id": BASE + "/#business"}, "url": BASE + "/"}, "publisher": {"@id": BASE + "/#business"},
+         "author": {"@id": BASE + "/about.html#zusakhe", "@type": "Person", "name": "Zusakhe Mazibu", "jobTitle": "Founder", "worksFor": {"@id": BASE + "/#business"}, "url": BASE + "/about.html"}, "publisher": {"@id": BASE + "/#business"},
          "image": BASE + "/og-image.png", "mainEntityOfPage": f"{BASE}/{p['slug']}"},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
