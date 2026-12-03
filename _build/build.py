@@ -178,7 +178,9 @@ def page(filename, title, description, body, active="", schema=None, noindex=Fal
       window.dataLayer = window.dataLayer || [];
       function gtag(){{dataLayer.push(arguments);}}
       gtag('js', new Date());
+      gtag('config', 'G-KHLVLXD31N');
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KHLVLXD31N"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{html.escape(title)}</title>
     <meta name="description" content="{html.escape(description)}" />{robots}

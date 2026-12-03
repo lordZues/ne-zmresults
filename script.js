@@ -83,7 +83,22 @@
 
       if (anyOk) {
         form.reset();
-        location.href = 'thank-you.html';
+        // Count the enquiry as a lead in Google Analytics 4, then go to the thank-you page
+        const goToThanks = () => { location.href = 'thank-you.html'; };
+        if (typeof window.gtag === 'function') {
+          let gone = false;
+          const finish = () => { if (!gone) { gone = true; goToThanks(); } };
+          window.gtag('event', 'generate_lead', {
+            form_type: isQuery ? 'query' : 'audit',
+            service: data.service || '',
+            heard_about: data.heard_about || '(not given)',
+            event_callback: finish,
+            event_timeout: 1500,
+          });
+          setTimeout(finish, 1700);
+        } else {
+          goToThanks();
+        }
         return;
       }
 
