@@ -31,9 +31,13 @@ BUSINESS = {
     "description": ONE_LINER,
     "foundingDate": "2023",
     "founder": {"@id": BASE + "/about.html#zusakhe"},
-    "address": {"@type": "PostalAddress", "addressLocality": "Durban", "addressRegion": "KwaZulu-Natal", "addressCountry": "ZA"},
+    "address": {"@type": "PostalAddress", "addressLocality": "Durban", "addressRegion": "KwaZulu-Natal", "postalCode": "4004", "addressCountry": "ZA"},
     "areaServed": [{"@type": "City", "name": n} for n in ["Durban", "Umhlanga", "Ballito", "Pinetown", "Pietermaritzburg"]],
     "priceRange": "R",
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "11:00"}],
     "logo": BASE + "/logo.png",
     "image": BASE + "/og-image.png",
     "hasMap": MAPS_URL,
@@ -114,7 +118,8 @@ def footer():
             </ul>
           </div>
         </div>
-        <p class="footer-bottom">© <span data-year>2026</span> ZM Results. Built for growth in Durban.</p>
+        <p class="footer-nap"><strong>ZM Results</strong> · Montclair, Durban 4004 · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> · Mon–Fri 08:00–16:00, Sat 08:00–12:00, Sun 08:00–11:00</p>
+        <p class="footer-bottom">© <span data-year>2026</span> ZM Results. Built for growth in Durban. · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></p>
       </div>
     </footer>
     <a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with ZM Results on WhatsApp">{WA_SVG}</a>
@@ -288,7 +293,7 @@ home = f"""
           <div class="hero-copy">
             <p class="eyebrow">SEO · Google Ads · Social media · Websites</p>
             <h1 class="hero-title">Marketing agency in Durban.<br /><span>Not on page one? Your competitors are.</span></h1>
-            <p class="hero-lead">Right now, someone in Durban is searching Google for exactly what you sell, and calling whoever shows up first. If that isn't you, those customers are going straight to your competitors. We get your business onto page one so the calls come to you.</p>
+            <p class="hero-lead">ZM Results provides SEO, Google Ads, social media management and websites for small businesses across Durban, Umhlanga, Ballito, Pinetown and Pietermaritzburg, with no long-term contracts. Right now someone near you is searching Google for what you sell, and calling whoever shows up first. We get you onto page one so those calls come to you.</p>
             <div class="hero-actions"><a class="button button-accent" href="#contact">See where you rank, free <span>→</span></a><a class="text-link" href="#process">How it works <span>→</span></a></div>
             <p class="hero-note"><span class="spark">✦</span> Free growth audit · No long-term contracts</p>
           </div>
@@ -630,6 +635,73 @@ urls.append(page("contact.html", "Contact ZM Results | Digital Marketing Agency 
                  "Contact ZM Results in Durban. Send us your question about SEO, social media or Google Ads and we'll be in contact with you soon.",
                  contact_page, active="contact", schema=[breadcrumb_schema("Contact", "contact.html"),
                  {"@type": "ContactPage", "url": BASE + "/contact.html", "about": {"@id": BASE + "/#business"}}]))
+
+# ---------------- PRIVACY POLICY + TERMS ----------------
+privacy = f"""
+      <section class="page-hero"><div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Privacy policy</span></nav>
+        <p class="eyebrow">Legal</p>
+        <h1>Privacy policy.</h1>
+        <p class="hero-lead">How ZM Results collects and uses your personal information when you use zmresults.co.za. Last updated 5 December 2026.</p>
+      </div></section>
+      <section class="section"><div class="container"><article class="post">
+<h2>Who we are</h2>
+<p>ZM Results is a digital marketing agency in Montclair, Durban, run by Zusakhe Mazibu. We are the responsible party for the personal information described here, as defined in the Protection of Personal Information Act (POPIA). You can contact us at <a href="mailto:{EMAIL}">{EMAIL}</a> or on <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
+<h2>What we collect</h2>
+<p>When you send us a form on this website, we collect what you type in: your name, business name, phone number, email address, the service you are interested in, your message and how you heard about us. We also record which page you sent it from, the country your connection came from, and a scrambled (hashed) version of your IP address, which we use only to stop spam.</p>
+<p>When you browse the site, Google Analytics and Google Tag Manager use cookies to measure visits: which pages are viewed, how people arrived and whether a form was sent. This tells us how the site is used. It does not tell us who you are.</p>
+<h2>Why we use it</h2>
+<ul>
+<li>To answer your enquiry and prepare the free growth audit you asked for</li>
+<li>To follow up with you about our services, if you asked us to contact you</li>
+<li>To see which pages and marketing work, so we can improve the site</li>
+<li>To keep the site and our forms safe from spam and abuse</li>
+</ul>
+<h2>Where it is kept and who sees it</h2>
+<p>Form details are stored in a database hosted by Cloudflare, and a copy is emailed to our inbox through FormSubmit. Analytics data is processed by Google. These services may store data outside South Africa. We do not sell your personal information, and we only share it with the service providers we need to run the site and reply to you.</p>
+<h2>How long we keep it</h2>
+<p>We keep enquiry details for as long as we need them to deal with your enquiry and any work that follows, and delete them when you ask us to, unless the law requires us to keep them.</p>
+<h2>Your rights</h2>
+<p>Under POPIA you can ask to see the personal information we hold about you, ask us to correct or delete it, and object to us using it for marketing. Email <a href="mailto:{EMAIL}">{EMAIL}</a> and we will respond. If you are unhappy with how we handled your information, you can complain to the <a href="https://inforegulator.org.za" target="_blank" rel="noopener">Information Regulator</a>.</p>
+<h2>Cookies</h2>
+<p>You can block or delete cookies in your browser settings. The site still works without them, but we will not be able to count your visit.</p>
+<h2>Changes</h2>
+<p>If we change this policy, we will update the date at the top of this page.</p>
+      </article></div></section>"""
+urls.append(page("privacy-policy.html", "Privacy Policy | ZM Results",
+                 "How ZM Results collects, uses and protects your personal information when you use zmresults.co.za, in line with POPIA.",
+                 privacy, schema=[breadcrumb_schema("Privacy policy", "privacy-policy.html")]))
+
+terms = f"""
+      <section class="page-hero"><div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Terms of use</span></nav>
+        <p class="eyebrow">Legal</p>
+        <h1>Terms of use.</h1>
+        <p class="hero-lead">The terms for using zmresults.co.za. Last updated 5 December 2026.</p>
+      </div></section>
+      <section class="section"><div class="container"><article class="post">
+<h2>About these terms</h2>
+<p>This website is run by ZM Results, a digital marketing agency in Montclair, Durban. By using the site you agree to these terms. If you don't agree, please don't use the site.</p>
+<h2>Information on this site</h2>
+<p>The articles, guides and other content on this site are general information about marketing. They are not advice for your specific business, and you use them at your own risk. We work to keep the content accurate and up to date, but we don't promise that it always is.</p>
+<h2>Our services and prices</h2>
+<p>Services and prices shown on the site, including the 90-Day Google Growth Plan, describe what we offer. The exact work, price and timing for your business are set out in a written quote or agreement, which applies over anything on this site. Nobody can guarantee a specific position on Google, and we don't.</p>
+<h2>Free growth audit</h2>
+<p>The free growth audit is free and comes with no obligation to buy anything.</p>
+<h2>Content and trademarks</h2>
+<p>The text, design, graphics and logo on this site belong to ZM Results unless stated otherwise. Client names and logos belong to those businesses. Please don't copy or reuse the site's content without our written permission.</p>
+<h2>Links to other sites</h2>
+<p>The site links to other websites, such as Google, Facebook and Instagram. We are not responsible for their content or how they use your information.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, ZM Results is not liable for any loss that comes from using this website or relying on its content.</p>
+<h2>Governing law</h2>
+<p>These terms are governed by the laws of the Republic of South Africa.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: <a href="mailto:{EMAIL}">{EMAIL}</a> or <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>. See also our <a href="privacy-policy.html">privacy policy</a>.</p>
+      </article></div></section>"""
+urls.append(page("terms.html", "Terms of Use | ZM Results",
+                 "The terms for using the ZM Results website, including how our services, prices and free growth audit work.",
+                 terms, schema=[breadcrumb_schema("Terms of use", "terms.html")]))
 
 # ---------------- THANK YOU ----------------
 thanks = f"""
