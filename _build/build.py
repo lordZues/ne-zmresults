@@ -24,7 +24,8 @@ ONE_LINER = "ZM Results helps Durban and KZN small businesses get found on Googl
 BUSINESS = {
     "@type": "ProfessionalService",
     "@id": BASE + "/#business",
-    "name": "ZM Results",
+    "name": "ZM Results Marketing Agency",
+    "alternateName": "ZM Results",
     "url": BASE + "/",
     "telephone": PHONE_TEL,
     "email": EMAIL,
@@ -118,7 +119,7 @@ def footer():
             </ul>
           </div>
         </div>
-        <p class="footer-nap"><strong>ZM Results</strong> · Montclair, Durban 4004 · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> · Mon–Fri 08:00–16:00, Sat 08:00–12:00, Sun 08:00–11:00</p>
+        <p class="footer-nap"><strong>ZM Results Marketing Agency</strong> · Montclair, Durban 4004 · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> · Mon–Fri 08:00–16:00, Sat 08:00–12:00, Sun 08:00–11:00</p>
         <p class="footer-bottom">© <span data-year>2026</span> ZM Results. Built for growth in Durban. · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></p>
       </div>
     </footer>
