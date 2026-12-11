@@ -14,7 +14,8 @@ WA = "https://wa.me/27736957783?text=Hi%20ZM%20Results%2C%20I%27d%20like%20a%20f
 EMAIL = "zmresults@gmail.com"          # shown publicly on the site
 FORM_EMAIL = "zuesjordan@gmail.com"   # where every form submission is emailed
 REVIEW_URL = "https://g.page/r/CQwwFzKsM4ULEAE/review"  # Google Business Profile review link
-MAPS_URL = "https://share.google/gZWnF4aFIT76BYTSZ"  # Google Business Profile / Maps listing
+MAPS_URL = "https://share.google/gZWnF4aFIT76BYTSZ"
+MAP_EMBED = "https://maps.google.com/maps?cid=830126520987496460&output=embed"  # Business Profile map, embedded on homepage and footer  # Google Business Profile / Maps listing
 LINKEDIN_URL = "https://www.linkedin.com/in/zusakhe-mazibu-55b72037a"  # owner's personal LinkedIn
 LINKEDIN_COMPANY_URL = "https://www.linkedin.com/company/zm-results/"  # ZM Results company page
 FACEBOOK_URL = "https://www.facebook.com/ZMResults"  # ZM Results Facebook page
@@ -100,6 +101,12 @@ def footer():
               <li><a href="marketing-agency-ballito.html">Ballito</a></li>
               <li><a href="marketing-agency-pinetown.html">Pinetown</a></li>
               <li><a href="marketing-agency-pietermaritzburg.html">Pietermaritzburg</a></li>
+              <li><a href="marketing-agency-chatsworth.html">Chatsworth</a></li>
+              <li><a href="marketing-agency-hillcrest.html">Hillcrest</a></li>
+              <li><a href="marketing-agency-queensburgh.html">Queensburgh</a></li>
+              <li><a href="marketing-agency-umlazi.html">Umlazi</a></li>
+              <li><a href="marketing-agency-new-germany.html">New Germany</a></li>
+              <li><a href="marketing-agency-bluff.html">Bluff</a></li>
             </ul>
           </div>
           <div>
@@ -119,6 +126,7 @@ def footer():
             </ul>
           </div>
         </div>
+        <div class="footer-map"><iframe src="{MAP_EMBED}" title="ZM Results Marketing Agency on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
         <p class="footer-nap"><strong>ZM Results Marketing Agency</strong> · Montclair, Durban 4004 · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> · Mon–Fri 08:00–16:00, Sat 08:00–12:00, Sun 08:00–11:00</p>
         <p class="footer-bottom">© <span data-year>2026</span> ZM Results. Built for growth in Durban. · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></p>
       </div>
@@ -329,6 +337,8 @@ home = f"""
       <section class="about section" id="about"><div class="container about-grid"><div><p class="eyebrow">Why ZM Results?</p><h2>We don't just<br /><em>do marketing.</em></h2></div><div><p class="about-lead">We help good businesses become the obvious choice.</p><p>Based in Durban, ZM Results is a results-focused digital marketing company built for local businesses that want to grow. We believe marketing should be simple, honest and tied to real business outcomes.</p><p>You'll deal directly with the person doing the work, get plain-language reports every month, and always know what we're doing and why.</p><a class="text-link" href="about.html">Meet the founder <span>→</span></a></div></div></section>
 
       <section class="faq section" id="faq"><div class="container"><div class="section-head centered"><p class="eyebrow">Questions</p><h2>Good to <em>know.</em></h2></div><div class="faq-list">{faq_html(home_faq)}</div></div></section>
+
+      <section class="section map-section"><div class="container"><div class="section-head centered"><p class="eyebrow">Find us</p><h2>ZM Results on<br /><em>Google Maps.</em></h2><p class="section-intro">See our reviews, opening hours and directions on our Google Business Profile.</p></div><div class="map-embed"><iframe src="{MAP_EMBED}" title="ZM Results Marketing Agency on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
 
       {contact()}"""
 urls.append(page("index.html", "BEST Marketing Agency Durban | SEO, Google Ads, Social Media and Website Design near me | ZM Results Marketing Agency",
@@ -822,6 +832,163 @@ AREAS = [
             ("Can a Durban-based agency help a Pietermaritzburg business?", "Yes. Most local SEO and digital marketing work is done online, and Pietermaritzburg is close enough for in-person meetings when they're useful."),
             ("Do you work with businesses in the Midlands as well?", "Yes, including Howick, Hilton and the Midlands Meander area. Google Ads and your Google Business Profile service area can be set up to cover exactly where your customers are."),
             ("My business relies on word of mouth. Do I still need Google?", "Even referred customers usually look you up before they call. A strong Google profile with good reviews turns those referrals into confident customers, and brings in new ones too."),
+        ],
+    },
+
+    {
+        "slug": "marketing-agency-chatsworth.html", "town": "Chatsworth", "nav": "Chatsworth",
+        "title": "Marketing Agency Chatsworth | SEO & Google Ads | ZM Results",
+        "desc": "Digital marketing for Chatsworth businesses: Google Business Profile, local SEO, social media and Google Ads from ZM Results, based nearby in Montclair.",
+        "h1": "Marketing agency<br /><span>for Chatsworth.</span>",
+        "lead": "Chatsworth is full of family businesses that people already trust. We help them get found by the customers who don't know them yet.",
+        "intro_lead": "In Chatsworth, word of mouth built your business. Google decides who finds you next.",
+        "intro": [
+            "From the shops around Chatsworth Centre to the family businesses in Westcliff, Croftdene, Montford and Havenside, Chatsworth has a lot of businesses that have served the same customers for years. The problem is the new customer. A young family that just moved into the area, or someone driving in from Bayview, searches Google first and calls whoever shows up looking busy and well reviewed.",
+            "We're based in Montclair, a short drive away, so we know the area. We get your Google Business Profile ranking for Chatsworth searches, turn your happy regulars into Google reviews, and keep your Facebook page alive, because a lot of Chatsworth still finds businesses there first.",
+        ],
+        "who": ["Family run shops, bakeries, caterers and takeaways",
+                "Trades and home services: plumbers, electricians, builders and painters",
+                "Salons, tailors, photographers and event and decor businesses",
+                "Doctors, dentists, pharmacies and other practices"],
+        "cards": [
+            ("◉", "Show up in Chatsworth searches", "We set up and run your Google Business Profile so you appear when people search for your service in Chatsworth and the units around it."),
+            ("★", "Turn regulars into reviews", "Your loyal customers already love you. We give you a simple way to ask them for Google reviews, so new customers can see it too."),
+            ("◎", "Facebook that keeps working", "Regular posts and quick replies on your Facebook page, so it looks open and busy when someone checks you out."),
+        ],
+        "faq": [
+            ("Are you close to Chatsworth?", "Yes. ZM Results is based in Montclair, Durban, a short drive from Chatsworth. We can meet you at your business when that helps."),
+            ("My business is mostly word of mouth. Why do I need Google?", "Even people who were referred to you look you up before they call. If your profile has no photos or reviews, some of them go to the next business instead."),
+            ("Is Facebook or Google more important for a Chatsworth business?", "Most businesses need both. Google brings people who are searching right now. Facebook keeps you in front of the people who already know you. We'll tell you where to start in your free audit."),
+        ],
+    },
+    {
+        "slug": "marketing-agency-hillcrest.html", "town": "Hillcrest", "nav": "Hillcrest",
+        "title": "Marketing Agency Hillcrest | SEO & Google Ads | ZM Results",
+        "desc": "Digital marketing for Hillcrest and Upper Highway businesses: local SEO, Google Business Profile, Google Ads and social media from ZM Results in Durban.",
+        "h1": "Marketing agency<br /><span>for Hillcrest.</span>",
+        "lead": "Hillcrest and the Upper Highway have customers who pay for quality and check you on Google first. We make sure you look like the obvious choice.",
+        "intro_lead": "Upper Highway customers do their homework before they pick up the phone.",
+        "intro": [
+            "Hillcrest sits at the centre of the Upper Highway, with Kloof, Gillitts, Botha's Hill, Waterfall and Assagay around it. Between the shops and restaurants along Old Main Road and the homes in the estates, there is steady demand for good local services. These customers read reviews, look at photos and compare two or three businesses before they decide.",
+            "So that is where we focus. We get your Google Business Profile complete and ranking for Hillcrest and Upper Highway searches, build a steady flow of reviews that mention the work you did, and make your website look as good as the work you do.",
+        ],
+        "who": ["Home services for the estates: builders, landscapers, pool, solar and security installers",
+                "Restaurants, coffee shops, venues and wedding businesses",
+                "Practices: medical, dental, physio, vets and therapists",
+                "Schools, aftercare, tutors and kids' activities"],
+        "cards": [
+            ("◉", "Rank across the Upper Highway", "We set your service area and profile so you show up in Hillcrest, Kloof, Gillitts, Botha's Hill and Waterfall searches."),
+            ("★", "Reviews that sell for you", "Reviews that name the job and the area win the comparison. We help you collect them steadily, not in one burst."),
+            ("✎", "A website that matches your work", "A fast, mobile friendly site with real photos of your work, so you look as good online as you do on the job."),
+        ],
+        "faq": [
+            ("Do you work with businesses in Kloof and Gillitts too?", "Yes. We work across the Upper Highway, including Kloof, Gillitts, Botha's Hill, Waterfall and Assagay, as well as Pinetown and greater Durban."),
+            ("Upper Highway customers are fussy. What makes them choose a business online?", "Reviews, real photos and quick replies. A complete Google Business Profile with recent reviews that describe real jobs usually beats a bigger competitor with an empty profile."),
+            ("Should I run Google Ads in Hillcrest?", "If you need enquiries quickly, yes, with a tight area and a set budget so you only pay for clicks from people close enough to become customers. We'll show you what it would cost in your free audit."),
+        ],
+    },
+    {
+        "slug": "marketing-agency-queensburgh.html", "town": "Queensburgh", "nav": "Queensburgh",
+        "title": "Marketing Agency Queensburgh | SEO & Google Ads | ZM Results",
+        "desc": "Digital marketing for Queensburgh businesses in Malvern, Northdene, Escombe and Moseley: local SEO, Google Business Profile and Google Ads from ZM Results.",
+        "h1": "Marketing agency<br /><span>for Queensburgh.</span>",
+        "lead": "Queensburgh sits between Durban and Pinetown, so your customers have choices both ways. We help them choose you.",
+        "intro_lead": "When you're between two big areas, you compete with both of them.",
+        "intro": [
+            "Queensburgh, with Malvern, Northdene, Escombe and Moseley, is a family suburb right between Durban and Pinetown. That is good for business, because you are close to a lot of people. It also means someone searching for a plumber, a mechanic or a hair salon sees businesses from Pinetown, Bellair and Durban in the same results as you.",
+            "We're based in Montclair, just down the road. We make your Google Business Profile the strongest one in the area for your service, so Queensburgh people find the business closest to them, and we make it one tap to call or WhatsApp you.",
+        ],
+        "who": ["Trades and home services: plumbers, electricians, roofers and handymen",
+                "Mechanics, tyre fitters, panel beaters and auto spares",
+                "Salons, barbers, beauty and nail studios",
+                "Small shops, takeaways and home bakers"],
+        "cards": [
+            ("◉", "Be the closest choice", "Google favours businesses near the searcher. We make sure your profile, service area and categories tell Google exactly where you work."),
+            ("☎", "One tap to call", "Call, WhatsApp and directions set up properly on your profile and website, so a search turns into a call."),
+            ("↗", "Ads with a tight radius", "Google Ads aimed at Queensburgh and the suburbs around it, so your money is not spent on people across the city."),
+        ],
+        "faq": [
+            ("Are you near Queensburgh?", "Yes. ZM Results is based in Montclair, Durban, a few minutes from Queensburgh. We can meet you in person when that helps."),
+            ("How do I beat bigger businesses from Pinetown and Durban on Google?", "Google shows nearby businesses first for local searches. A complete profile, the right categories and steady reviews from Queensburgh customers give you a real chance against bigger names."),
+            ("I work from home. Can I still show up on Google Maps?", "Yes. You can set up your Google Business Profile as a service area business and hide your home address, and still show up for searches in the areas you serve."),
+        ],
+    },
+    {
+        "slug": "marketing-agency-umlazi.html", "town": "Umlazi", "nav": "Umlazi",
+        "title": "Marketing Agency Umlazi | Google, WhatsApp & Social Media | ZM Results",
+        "desc": "Digital marketing for Umlazi businesses: Google Business Profile, Facebook, WhatsApp and Google Ads that bring real customers. From ZM Results in Durban.",
+        "h1": "Marketing agency<br /><span>for Umlazi.</span>",
+        "lead": "Umlazi is one of the biggest communities in KwaZulu-Natal, with thousands of small businesses. We help yours get found on the phone in everyone's pocket.",
+        "intro_lead": "In Umlazi, business happens on WhatsApp and Facebook. Google decides who gets the new customers.",
+        "intro": [
+            "Umlazi has a huge number of small businesses: salons and barbers, car washes, caterers, tailors, builders, funeral services and shops, plus students at Mangosuthu University of Technology and the shoppers at Umlazi Mega City. Most owners already sell through WhatsApp and Facebook. Very few have set up a Google Business Profile, which means the ones who do stand out fast.",
+            "That's the gap we help you close. ZM Results started in 2023 to give the local business a fighting chance against the big companies, and Umlazi is exactly that. We put your business on Google Maps, link it to your WhatsApp, and keep your Facebook page busy, at a size that makes sense for a small business.",
+        ],
+        "who": ["Salons, barbers, nail and beauty businesses",
+                "Caterers, bakers, takeaways and event and decor businesses",
+                "Builders, plumbers, electricians and car washes",
+                "Tutors, driving schools and businesses serving students"],
+        "cards": [
+            ("◉", "Get on Google Maps", "We set up and verify your Google Business Profile so people searching in Umlazi can find you, see your work and call you."),
+            ("◎", "WhatsApp and Facebook working together", "Your WhatsApp linked to Google and your page, so a search turns straight into a chat with you."),
+            ("★", "Reviews from your customers", "A simple way to ask happy customers for Google reviews, so new people trust you before they visit."),
+        ],
+        "faq": [
+            ("I only use WhatsApp and Facebook. Do I really need Google?", "Yes. When someone in Umlazi searches for a salon, caterer or plumber, Google shows a map with a few businesses. If you're not on it, those customers go to someone else."),
+            ("Can a small Umlazi business afford digital marketing?", "Many of the first steps cost nothing but time, like a Google Business Profile and asking for reviews. We'll show you what to do first in a free audit, and you decide what to pay for."),
+            ("Do you work with businesses in other townships too?", "Yes. We work across greater Durban, including KwaMashu, Ntuzuma, KwaDabeka, Clermont and Lamontville."),
+        ],
+    },
+    {
+        "slug": "marketing-agency-new-germany.html", "town": "New Germany", "nav": "New Germany",
+        "title": "Marketing Agency New Germany | SEO & Google Ads | ZM Results",
+        "desc": "Digital marketing for New Germany factories, suppliers and service businesses: SEO, Google Business Profile and Google Ads that bring B2B leads.",
+        "h1": "Marketing agency<br /><span>for New Germany.</span>",
+        "lead": "New Germany is full of factories, suppliers and workshops that sell to other businesses. We help buyers find you on Google.",
+        "intro_lead": "Procurement teams search Google too. Most New Germany suppliers are invisible when they do.",
+        "intro": [
+            "New Germany, next to Pinetown and close to Clermont and KwaDabeka, is one of the busiest industrial areas in outer west Durban. Engineering works, manufacturers, printers, packaging suppliers and workshops are packed into it. Many of them get most of their work from old relationships, and their website has not changed in years.",
+            "When a buyer needs a new supplier, they search for the product and the area, like \"steel fabrication New Germany\". We build service pages that match those searches, set up your Google Business Profile with the right categories, and track the calls and quote requests that come in.",
+        ],
+        "who": ["Engineering, fabrication and machining workshops",
+                "Manufacturers, packaging and printing suppliers",
+                "Industrial services: electrical, maintenance, cleaning and security",
+                "Trade counters and wholesale suppliers"],
+        "cards": [
+            ("⌕", "Rank for what buyers search", "Pages built around your products and services plus the area, so procurement teams find you, not just your name."),
+            ("◉", "A profile that looks established", "The right categories, real photos of your workshop and a full services list, so a first time buyer trusts you."),
+            ("◎", "Track every quote request", "Call and form tracking, so you can see which enquiries came from Google and what they were worth."),
+        ],
+        "faq": [
+            ("Does SEO work for B2B businesses in New Germany?", "Yes. Buyers search for products and services with the area name. A clear page for each service and a complete Google profile put you in those results."),
+            ("Our website is old. Do we need a new one first?", "Not always. Sometimes new service pages and a few fixes are enough. We'll tell you honestly in your free audit."),
+            ("Do you cover Pinetown and Westmead too?", "Yes. We work across Pinetown, Westmead, New Germany, Clermont and greater Durban."),
+        ],
+    },
+    {
+        "slug": "marketing-agency-bluff.html", "town": "Bluff", "nav": "Bluff",
+        "title": "Marketing Agency Bluff Durban | SEO & Google Ads | ZM Results",
+        "desc": "Digital marketing for Bluff businesses in Brighton Beach, Fynnlands and Wentworth: local SEO, Google Business Profile and Google Ads from ZM Results.",
+        "h1": "Marketing agency<br /><span>for the Bluff.</span>",
+        "lead": "The Bluff is a tight community next to Durban's port and the south Durban industrial area. We help Bluff businesses win the customers searching nearby.",
+        "intro_lead": "Bluff people support local. They just need to find you first.",
+        "intro": [
+            "From Brighton Beach and Fynnlands to Wentworth and the roads down to the port, the Bluff has its own mix of businesses: trades, auto workshops, surf and fishing shops, takeaways and services for the people who work at the harbour and in Jacobs, Clairwood and Mobeni. Customers here like to use someone close by, but they still check Google first.",
+            "We're based in Montclair, just inland from the Bluff, so we know the area. We make sure your Google Business Profile shows up for Bluff searches, collect reviews that mention the Bluff, and set up Google Ads that also reach the industrial area next door.",
+        ],
+        "who": ["Trades and home services: plumbers, electricians, builders and painters",
+                "Auto workshops, panel beaters and boat and marine services",
+                "Takeaways, coffee shops and surf, fishing and outdoor shops",
+                "Businesses selling to the port and the south Durban industrial area"],
+        "cards": [
+            ("◉", "Show up for Bluff searches", "Your profile, service area and categories set so Google shows you to people searching on the Bluff and nearby."),
+            ("★", "Local reviews", "Reviews that say \"Bluff\" and describe real jobs help new customers trust you and help Google place you."),
+            ("↗", "Reach the industrial area too", "Google Ads that cover Jacobs, Clairwood and Mobeni as well, if you sell to businesses there."),
+        ],
+        "faq": [
+            ("Are you based near the Bluff?", "Yes. ZM Results is based in Montclair, Durban, close to the Bluff. We can meet you at your business."),
+            ("Can you help me get work from businesses in Jacobs and Mobeni?", "Yes. If you sell to businesses, we set up Google Ads and pages that reach buyers in the south Durban industrial area."),
+            ("Do you cover Wentworth and Merebank?", "Yes. We work across the Bluff, Wentworth, Merebank, Montclair, Chatsworth and greater Durban."),
         ],
     },
 ]
