@@ -331,7 +331,7 @@ home = f"""
       <section class="faq section" id="faq"><div class="container"><div class="section-head centered"><p class="eyebrow">Questions</p><h2>Good to <em>know.</em></h2></div><div class="faq-list">{faq_html(home_faq)}</div></div></section>
 
       {contact()}"""
-urls.append(page("index.html", "Marketing Agency Durban | SEO & Google Ads | ZM Results",
+urls.append(page("index.html", "BEST Marketing Agency Durban | SEO, Google Ads, Social Media and Website Design near me | ZM Results Marketing Agency",
                  "ZM Results helps Durban businesses get found, trusted and chosen with SEO, social media management and Google Ads. Get a free growth audit.",
                  home, schema=[
                      {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "ZM Results", "publisher": {"@id": BASE + "/#business"}},
