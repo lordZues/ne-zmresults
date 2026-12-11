@@ -1143,6 +1143,69 @@ POSTS = [
 <h2>Need help?</h2>
 <p>We set up and manage <a href="google-ads-durban.html">Google Ads for local businesses</a>, with tracking built in from day one so you know what every rand is doing. If you're still deciding between ads and SEO, read <a href="seo-vs-google-ads.html">SEO vs Google Ads: which should you start with?</a>, or <a href="#contact">request a free growth audit</a> and we'll recommend a starting budget for your business.</p>""",
     },
+    {
+        "slug": "show-up-in-near-me-searches.html",
+        "title": "Why You Don't Show Up When People Search 'Near Me'",
+        "seo_title": "Not Showing Up in 'Near Me' Searches? | ZM Results",
+        "desc": "Someone nearby types 'plumber near me' and three businesses appear on the map. Here's why yours isn't one of them and what to fix first.",
+        "excerpt": "Google shows three local businesses on the map for every 'near me' search, and this is what decides whether yours is one of them.",
+        "date": "2026-12-07",
+        "read": "5 min read",
+        "body": """
+<p>Picture someone in Pinetown at 9pm. A pipe has burst under the kitchen sink and there's water all over the floor. They grab their phone and type "plumber near me".</p>
+<p>Google shows them a map with three businesses on it. They call the first one that looks decent. The second one if nobody answers.</p>
+<p>If you're a plumber in Pinetown and you're not one of those three, that job went to someone else. You never even knew it existed.</p>
+<p>That's the "near me" search. For a local service business, it's the most valuable search there is.</p>
+<h2>What Google is doing when someone types "near me"</h2>
+<p>Google doesn't look for the words "near me" on your website. It takes the location of the phone in that person's hand and picks the local businesses it trusts to do the job.</p>
+<p>Google has said publicly what it weighs for local results: relevance, distance and prominence. Relevance means your business clearly does the thing they searched for. Distance is how far you are from the person holding the phone. Prominence is how well known and trusted you look online, from your reviews to your website to other sites that mention you.</p>
+<p>You can't move your shop closer to every customer. The other two are yours to fix.</p>
+<h2>Stop writing "near me" on your website</h2>
+<p>You've probably seen pages like this. "Best electrician near me Durban" in a heading, then again in the footer, then again in tiny text at the bottom.</p>
+<p>It does nothing for you. Google already knows where the searcher is standing, and real people reading it think you're a bit strange.</p>
+<p>Put the real name of your suburb and the real name of your service on the page. That's what Google matches.</p>
+<h2>Fix your Google Business Profile first</h2>
+<p>Those three businesses on the map come from Google Business Profiles. No profile, no place on the map. Simple as that.</p>
+<p>If you already have one, check these today:</p>
+<ul>
+<li>Your main category is the exact thing you do. A plumber picks "Plumber". A broad category like "Contractor" puts you up against everybody and makes you the obvious answer for nobody.</li>
+<li>Your services are listed one by one, in the words your customers use. "Geyser replacement". "Blocked drain". "Leak detection".</li>
+<li>Your hours are right, public holidays included. If you take after-hours calls, your hours must say so. A profile that shows "Closed" at 9pm won't get that burst pipe.</li>
+<li>Your service area lists the suburbs you actually drive to. Pinetown, Westville, Hillcrest, Kloof. Be honest.</li>
+<li>Your phone number works and somebody answers it.</li>
+</ul>
+<p>That last one sounds obvious. Call your own number from a friend's phone this week and see what happens.</p>
+<p>We wrote a full walk-through in our <a href="google-business-profile-guide.html">Google Business Profile guide</a>. Do that before anything else in this post.</p>
+<h2>Reviews do more work than you think</h2>
+<p>Picture two plumbers the same distance from the person searching. One has forty reviews, the newest from last week. The other has four, the newest from 2022.</p>
+<p>Who would you call?</p>
+<p>Reviews feed prominence, and they do the selling once you're on the map. People read them. They look for words like "on time", "fair price" and "came out on a Sunday".</p>
+<p>Ask every happy customer. Send the link on WhatsApp the same day the job is done, while they still remember your name. Here's <a href="how-to-get-more-google-reviews.html">how to get more Google reviews without breaking Google's rules</a>.</p>
+<p>Then reply to every review. The good ones and the bad ones.</p>
+<h2>Give your website something to agree with</h2>
+<p>Google checks your profile against your website. If your profile says you clear blocked drains in Westville and your website is one page that says "Quality Plumbing Solutions", there's very little for Google to go on.</p>
+<p>Get these right:</p>
+<ul>
+<li>Your business name, address and phone number on every page, written exactly the way they appear on your Google profile. Same spelling, same format.</li>
+<li>A separate page for each main service. One for geyser installs, one for blocked drains, one for leak detection. One page trying to rank for everything ranks for nothing.</li>
+<li>The areas you work in, named in plain words. "We work across Pinetown, Westville, Hillcrest and the Upper Highway."</li>
+<li>A site that loads fast on a phone. The person searching "near me" is on a phone. Every time.</li>
+</ul>
+<p>This is the boring part of <a href="seo-durban.html">local SEO</a>. It's also the part people skip, which is exactly why it works for the ones who do it.</p>
+<h2>Check where you stand</h2>
+<p>Here's a test you can do this afternoon. Stand outside your shop, or drive to the middle of the suburb you want to win. Search your main service plus "near me". Then do the same search from a suburb two or three kilometres away.</p>
+<p>Write down who shows up. If it's the same three names every time and yours isn't one of them, you now know who you're up against.</p>
+<p>Go look at their profiles. Count their reviews. Check their categories and their photos. Compare them to yours, honestly.</p>
+<p>Your position changes as the searcher moves. That's normal. What you want is to show up in the suburbs where you actually want the work.</p>
+<p>[ZUSAKHE: add a real example here]</p>
+<h2>How long it takes</h2>
+<p>I'll be straight with you. Fixing your profile takes an afternoon. Building enough reviews and enough trust to stay on that map takes months of steady work.</p>
+<p>That's where businesses give up. Which is good news for the plumber who doesn't.</p>
+<p>The big companies have whole teams doing this every week. You don't need a team. You need to do the basics properly and keep doing them, and that's how the local guy gets a fighting chance.</p>
+<p>Somebody in Pinetown is going to call a plumber tonight.</p>
+<p>Make sure it's you.</p>
+<p>If you want to know exactly why you're not showing up, <a href="#contact">ask us for a free growth audit</a>. We'll search the way your customers do and show you what's in the way.</p>""",
+    },
 ]
 
 
