@@ -33,7 +33,7 @@ BUSINESS = {
     "description": ONE_LINER,
     "foundingDate": "2023",
     "founder": {"@id": BASE + "/about.html#zusakhe"},
-    "address": {"@type": "PostalAddress", "addressLocality": "Durban", "addressRegion": "KwaZulu-Natal", "postalCode": "4004", "addressCountry": "ZA"},
+    "address": {"@type": "PostalAddress", "streetAddress": "45 Bale Avenue", "addressLocality": "Durban", "addressRegion": "KwaZulu-Natal", "postalCode": "4004", "addressCountry": "ZA"},
     "areaServed": [{"@type": "City", "name": n} for n in ["Durban", "Umhlanga", "Ballito", "Pinetown", "Pietermaritzburg"]],
     "priceRange": "R",
     "openingHoursSpecification": [
@@ -123,12 +123,12 @@ def footer():
               <li><a href="{INSTAGRAM_URL}" target="_blank" rel="noopener">◎&nbsp; Follow us on Instagram</a></li>
               <li><a href="{LINKEDIN_COMPANY_URL}" target="_blank" rel="noopener">in&nbsp; Follow ZM Results on LinkedIn</a></li>
               <li><a href="{LINKEDIN_URL}" target="_blank" rel="noopener">in&nbsp; Connect with the founder</a></li>
-              <li><a href="{MAPS_URL}" target="_blank" rel="noopener">📍 Durban, KwaZulu-Natal (Google Maps)</a></li>
+              <li><a href="{MAPS_URL}" target="_blank" rel="noopener">📍 45 Bale Avenue, Montclair, Durban 4004 (Google Maps)</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-map"><iframe src="{MAP_EMBED}" title="ZM Results Marketing Agency on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-        <p class="footer-nap"><strong>ZM Results Marketing Agency</strong> · Montclair, Durban 4004 · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> · Mon–Fri 08:00–16:00, Sat 08:00–12:00, Sun 08:00–11:00</p>
+        <p class="footer-nap"><strong>ZM Results Marketing Agency</strong> · 45 Bale Avenue, Montclair, Durban 4004 · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> · Mon–Fri 08:00–16:00, Sat 08:00–12:00, Sun 08:00–11:00</p>
         <p class="footer-bottom">© <span data-year>2026</span> ZM Results. Built for growth in Durban. · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></p>
       </div>
     </footer>
@@ -323,11 +323,14 @@ home = f"""
         <div class="reviews-actions"><a class="button button-dark" href="{MAPS_URL}" target="_blank" rel="noopener">Read all our Google reviews <span>→</span></a><a class="text-link" href="{REVIEW_URL}" target="_blank" rel="noopener">Worked with us? Leave a review <span>→</span></a></div>
       </div></section>
 
-      <section class="services section" id="services"><div class="container"><div class="section-head"><div><p class="eyebrow">What we do</p><h2>More visibility.<br /><em>More business.</em></h2></div><p class="section-intro">Your customers are searching online. We make sure they find you, trust you and choose you.</p></div><div class="service-grid">
+      <section class="services section" id="services"><div class="container"><div class="section-head"><div><p class="eyebrow">What we do</p><h2>More visibility.<br /><em>More business.</em></h2></div><p class="section-intro">Your customers are searching online. We're the internet marketing team that makes sure they find you, trust you and pick up the phone.</p></div><div class="service-grid">
         <article class="service-card featured"><span class="service-number">01</span><span class="service-icon">⌕</span><h3>SEO that gets you<br />on page one</h3><p>We optimise your website and online presence to rank higher and bring in customers who are ready to buy.</p><a href="seo-durban.html">Explore SEO <span>→</span></a></article>
         <article class="service-card"><span class="service-number">02</span><span class="service-icon">◎</span><h3>Social media that<br />builds your brand</h3><p>We create content and manage your social media so your business stays visible, relevant and top of mind.</p><a href="social-media-management-durban.html">Explore social media <span>→</span></a></article>
-        <article class="service-card"><span class="service-number">03</span><span class="service-icon">↗</span><h3>Google Ads that<br />drive real leads</h3><p>Get in front of people searching for exactly what you offer with campaigns built for results.</p><a href="google-ads-durban.html">Explore Google Ads <span>→</span></a></article>
-      </div><p class="note" style="text-align:center;margin-top:30px">We also build <a href="website-design-durban.html">websites that convert</a> and set up <a href="chatbot-ai-integration-durban.html">chatbots &amp; AI assistants</a> that answer customers after hours.</p></div></section>
+        <article class="service-card"><span class="service-number">03</span><span class="service-icon">↗</span><h3>Google Ads that<br />drive real leads</h3><p>The advertising agency for owners who hate wasting money. Your ads show to people searching for exactly what you do, and every enquiry gets tracked.</p><a href="google-ads-durban.html">Explore Google Ads <span>→</span></a></article>
+        <article class="service-card"><span class="service-number">04</span><span class="service-icon">▭</span><h3>Websites that turn<br />visitors into calls</h3><p>Website designer and SEO team in one. Your site loads fast on a phone and is built to rank from day one.</p><a href="website-design-durban.html">Explore website design <span>→</span></a></article>
+        <article class="service-card"><span class="service-number">05</span><span class="service-icon">✓</span><h3>A marketing consultant<br />in your corner</h3><p>Not sure where your marketing money should go? We look at your area, your budget and what people search, then give you a plan you can act on.</p><a href="contact.html">Get a free growth audit <span>→</span></a></article>
+        <article class="service-card"><span class="service-number">06</span><span class="service-icon">✆</span><h3>Chatbots that answer<br />after hours</h3><p>A chatbot on your website or WhatsApp that answers the usual questions and takes the enquiry while you're on a job.</p><a href="chatbot-ai-integration-durban.html">Explore chatbots <span>→</span></a></article>
+      </div></div></section>
 
       <section class="promise section"><div class="container promise-grid"><div><p class="eyebrow">Our promise</p><h2>Be the business<br /><em>people find first.</em></h2><p class="promise-copy">If your business isn't on the first page of Google, your customers might never see you. That's where we come in.</p><a class="button button-dark" href="#contact">Let's grow your business <span>→</span></a></div><div class="promise-stats"><div class="big-stat"><strong>90</strong><span>days to page-one<br />momentum</span></div><div class="stat-row"><div><strong>R15k</strong><span>all-in SEO<br />investment</span></div><div><strong>100%</strong><span>focused on<br />your growth</span></div></div></div></div></section>
 
