@@ -313,7 +313,7 @@ em { font-style: italic; }
   .hero-grid, .promise-grid, .pricing-grid, .about-grid, .contact-grid, .split { grid-template-columns: 1fr; gap: 44px; }
   .section-head { grid-template-columns: 1fr; gap: 16px; }
   .service-grid, .feature-grid, .service-detail-grid { grid-template-columns: 1fr 1fr; }
-  .service-grid > :last-child, .feature-grid > :last-child:nth-child(odd), .service-detail-grid > :last-child { grid-column: 1 / -1; }
+  .service-grid > :last-child:nth-child(odd), .feature-grid > :last-child:nth-child(odd), .service-detail-grid > :last-child { grid-column: 1 / -1; }
   .steps { grid-template-columns: 1fr 1fr; }
   .hero-visual { min-height: 400px; }
   .footer-top { grid-template-columns: 1fr 1fr; }
