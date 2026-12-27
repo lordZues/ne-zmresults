@@ -257,6 +257,8 @@ CLIENTS = [
     ("client-quick-fix-laptop-repairs.jpg", "Quick Fix Laptop Repairs"),
     ("client-zm-accessories-outdoor.jpg", "ZM Accessories Outdoor"),
     ("client-roof-rackers.jpg", "Roof Rackers"),
+    ("client-amadoda-security-trading.jpg", "Amadoda Security Trading"),
+    ("client-bila-tiling.jpg", "Bila Tiling"),
 ]
 CLIENT_TILES = "".join(
     f'<li><img src="{f}" alt="{html.escape(n) + " logo" if n else "Client logo"}" width="480" height="480" loading="lazy" decoding="async" />'
@@ -320,7 +322,7 @@ home = f"""
       </div></section>
 
       <section class="clients section" id="clients"><div class="container">
-        <div class="section-head centered"><p class="eyebrow">Our clients</p><h2>Businesses we've<br /><em>worked with.</em></h2><p class="section-intro">Attorneys, logistics companies, contractors and repair shops in KZN.</p></div>
+        <div class="section-head centered"><p class="eyebrow">Our clients</p><h2>Businesses we've<br /><em>worked with.</em></h2><p class="section-intro">Attorneys, logistics companies, contractors and repair shops in KZN and the Western Cape.</p></div>
         <ul class="client-grid">{CLIENT_TILES}</ul>
       </div></section>
 
