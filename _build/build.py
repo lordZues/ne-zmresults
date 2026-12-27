@@ -257,11 +257,11 @@ CLIENTS = [
     ("client-quick-fix-laptop-repairs.jpg", "Quick Fix Laptop Repairs"),
     ("client-zm-accessories-outdoor.jpg", "ZM Accessories Outdoor"),
     ("client-roof-rackers.jpg", "Roof Rackers"),
-    ("client-amadoda-security-trading.jpg", "Amadoda Security Trading"),
+    ("client-amadoda-security-trading.jpg", "Amadoda Security Trading (our own company)"),
     ("client-bila-tiling.jpg", "Bila Tiling"),
 ]
 CLIENT_TILES = "".join(
-    f'<li><img src="{f}" alt="{html.escape(n) + " logo" if n else "Client logo"}" width="480" height="480" loading="lazy" decoding="async" />'
+    f'<li><img src="{f}" alt="{html.escape(n.split(" (")[0]) + " logo" if n else "Client logo"}" width="480" height="480" loading="lazy" decoding="async" />'
     + (f"<span>{html.escape(n)}</span>" if n else "") + "</li>"
     for f, n in CLIENTS)
 
