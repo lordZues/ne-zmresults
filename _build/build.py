@@ -804,7 +804,7 @@ AREAS = [
         "intro": [
             "Between Umhlanga Ridge's office parks, the restaurants and shops around Gateway and the Village, and the holiday apartments along the beachfront, Umhlanga is packed with businesses chasing the same customers. Many of those customers are visitors, new residents or professionals working in the area who don't yet know who to trust, so they search Google, compare reviews and pick from the first few results.",
             "That's why visibility matters more here than almost anywhere else in Durban. We focus on getting your business into Google's map results for Umhlanga searches, making your website convert busy, mobile-first visitors, and keeping your social media looking as polished as your competitors'.",
-            "We've worked with a roofing company in Umhlanga. Think about how people find a roofer. Water comes through the ceiling, they grab their phone and they search. The roofer with good reviews and a number they can tap gets the call. The others never even know there was a job.",
+            "We've worked with a roofing company in Umhlanga on their Google profile, social media and ads. Think about how people find a roofer. Water comes through the ceiling, they grab their phone and they search. The roofer with good reviews and a number they can tap gets the call. The others never even know there was a job.",
         ],
         "who": ["Professional services in Umhlanga Ridge: attorneys, accountants, financial advisors, consultants",
                 "Restaurants, cafés, salons and wellness studios competing for foot traffic",
@@ -833,7 +833,7 @@ AREAS = [
         "intro": [
             "Ballito and the wider Dolphin Coast have grown quickly, with new residential estates, shopping centres and businesses opening every year, while still welcoming thousands of holidaymakers in peak season. That means your marketing has to work for a resident looking for a reliable local service and for a visitor who has just arrived and searches \"near me\".",
             "We help Ballito businesses show up in Google Maps for both groups, plan social media around the season so you're visible before the holiday rush, and run Google Ads that can be scaled up when visitor numbers peak and scaled back when they drop.",
-            "We've worked with a law firm in Ballito. Nobody picks an attorney on a whim. People search, read the reviews, look at the website and only then pick up the phone. If your Google profile is half empty, they call the next firm.",
+            "We've looked after the Google profile, social media and ads for a law firm in Ballito. Nobody picks an attorney on a whim. People search, read the reviews, look at the website and only then pick up the phone. If your Google profile is half empty, they call the next firm.",
         ],
         "who": ["Restaurants, coffee shops and beach-side businesses that depend on visitors",
                 "Holiday rentals, guesthouses and tourism and activity operators",
@@ -862,7 +862,7 @@ AREAS = [
         "intro": [
             "Pinetown and the surrounding areas, including Westmead and New Germany, are home to a large mix of industrial, trade and service businesses, alongside a busy retail centre serving the Upper Highway and outer-west suburbs. For many of these businesses, a single new contract or regular customer from Google is worth far more than the cost of marketing.",
             "Our approach for Pinetown is straightforward: make sure you appear when people search for your service in the area, make it easy for them to call or WhatsApp you, and track which enquiries actually came from your marketing.",
-            "We've worked with a roofing company in Pinetown. Roofing runs on quotes. A customer calls two or three companies and picks one, and you can't win a quote nobody asked you for. So the first job is getting your name onto that short list.",
+            "We've done the Google profile, social media and ads for a roofing company in Pinetown. Roofing runs on quotes. A customer calls two or three companies and picks one, and you can't win a quote nobody asked you for. So the first job is getting your name onto that short list.",
         ],
         "who": ["Trades and home services: roofers, plumbers, electricians, builders, solar and security installers",
                 "Manufacturers, engineering firms and industrial suppliers looking for B2B leads",
@@ -890,7 +890,7 @@ AREAS = [
         "intro": [
             "As the capital of KwaZulu-Natal and a university city, Pietermaritzburg has a steady mix of government employees, students, families and professionals, plus businesses serving the wider Midlands. Many local businesses still rely mainly on word of mouth, which means a strong Google presence can quickly set you apart.",
             "We help Pietermaritzburg businesses show up for local searches, keep their Google Business Profile and social media active, and use Google Ads to reach people across the city and Midlands without paying for clicks from people too far away to become customers.",
-            "We've worked with a mechanic in Pietermaritzburg. When your car won't start, you don't compare ten websites. You search for a mechanic nearby, look at the stars and call. A good mechanic with no recent reviews loses that call to a worse one who has them.",
+            "We've helped a mechanic in Pietermaritzburg with their Google profile, social media and ads. When your car won't start, you don't compare ten websites. You search for a mechanic nearby, look at the stars and call. A good mechanic with no recent reviews loses that call to a worse one who has them.",
         ],
         "who": ["Practices and professional services: medical, dental, legal and accounting",
                 "Mechanics and auto workshops",
