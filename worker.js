@@ -21,11 +21,15 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
 
-    // One site version: send www and http to https://zmresults.co.za with a permanent redirect
+    // One address per page: send www, http and old .html addresses to https://zmresults.co.za/page
+    // with a single permanent redirect
     const canonicalHost = 'zmresults.co.za';
     const isOurHost = url.hostname === canonicalHost || url.hostname === 'www.' + canonicalHost;
-    if (isOurHost && (url.hostname !== canonicalHost || url.protocol === 'http:') && (request.method === 'GET' || request.method === 'HEAD')) {
-      return Response.redirect(`https://${canonicalHost}${url.pathname}${url.search}`, 301);
+    if (isOurHost && (request.method === 'GET' || request.method === 'HEAD')) {
+      const cleanPath = url.pathname.replace(/^\/index\.html$/, '/').replace(/^(\/[a-z0-9-]+)\.html$/, '$1');
+      if (url.hostname !== canonicalHost || url.protocol === 'http:' || cleanPath !== url.pathname) {
+        return Response.redirect(`https://${canonicalHost}${cleanPath}${url.search}`, 301);
+      }
     }
 
     try {

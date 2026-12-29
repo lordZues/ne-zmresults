@@ -84,7 +84,7 @@
       if (anyOk) {
         form.reset();
         // Count the enquiry as a lead in Google Analytics 4, then go to the thank-you page
-        const goToThanks = () => { location.href = 'thank-you.html'; };
+        const goToThanks = () => { location.href = 'thank-you'; };
         if (typeof window.gtag === 'function') {
           let gone = false;
           const finish = () => { if (!gone) { gone = true; goToThanks(); } };
