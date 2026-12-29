@@ -4,7 +4,7 @@ Run from the repo root:  python3 _build/build.py
 It regenerates every .html page plus sitemap.xml in the repo root.
 Edit content (pages, area pages, blog POSTS) in this file, never the generated .html files.
 """
-import json, html, pathlib
+import json, html, pathlib, re
 
 SITE = pathlib.Path(__file__).resolve().parent.parent  # repo root: pages are served from here
 BASE = "https://zmresults.co.za"
@@ -47,6 +47,13 @@ BUSINESS = {
 }
 
 WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.3-1.96 1.35-.5.05-.97.23-3.28-.68-2.78-1.1-4.55-3.95-4.69-4.13-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.8.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>'
+
+
+def clean_urls(text):
+    """Drop .html from links to our own pages: Cloudflare serves /seo-durban and redirects /seo-durban.html to it,
+    so links, canonical tags, schema and the sitemap must all use the short address. File names keep .html."""
+    text = re.sub(r"((?:href=[\"']|" + re.escape(BASE) + r"/))index\.html(?=[\"'#?<]|$)", lambda m: BASE + "/" if m[1].startswith(BASE) else m[1] + "/", text)
+    return re.sub(r"((?:href=[\"']|" + re.escape(BASE) + r"/)[a-z0-9-]+)\.html(?=[\"'#?<]|$)", r"\1", text)
 
 
 def header(active=""):
@@ -171,7 +178,7 @@ def contact(eyebrow="Free growth audit", title="See why your competitors<br /><e
 
 
 def page(filename, title, description, body, active="", schema=None, noindex=False):
-    canonical = BASE + "/" + ("" if filename == "index.html" else filename)
+    canonical = clean_urls(f"{BASE}/{filename}")
     graph = [BUSINESS] + (schema or [])
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
     robots = '\n    <meta name="robots" content="noindex" />' if noindex else ""
@@ -221,7 +228,7 @@ def page(filename, title, description, body, active="", schema=None, noindex=Fal
   </body>
 </html>
 """
-    (SITE / filename).write_text(doc, encoding="utf-8")
+    (SITE / filename).write_text(clean_urls(doc), encoding="utf-8")
     return canonical
 
 
@@ -1419,6 +1426,7 @@ urls.append(page("blog.html", "Marketing Tips Blog for Local Businesses | ZM Res
 # ---------------- SITEMAP + FAVICON ----------------
 post_dates = {f"{BASE}/{p['slug']}": p.get("updated", p["date"]) for p in POSTS}
 post_dates.update({f"{BASE}/local-seo-durban.html": "2026-12-21", f"{BASE}/seo-durban.html": "2026-12-21"})
+post_dates = {clean_urls(u): d for u, d in post_dates.items()}
 sm = "\n".join(f"  <url><loc>{u}</loc><lastmod>{post_dates.get(u, '2026-11-11')}</lastmod></url>" for u in urls)
 (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
 (SITE / "CNAME").write_text("zmresults.co.za\n")
