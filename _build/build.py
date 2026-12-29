@@ -236,6 +236,10 @@ def faq_html(items):
     return "".join(f'<div class="faq-item"><h3>{html.escape(q)}</h3><p>{a}</p></div>' for q, a in items)
 
 
+def faq_section(items, title="Quick <em>answers</em>"):
+    return f'''<section class="faq section"><div class="container"><div class="section-head centered"><p class="eyebrow">Questions</p><h2>{title}</h2></div><div class="faq-list">{faq_html(items)}</div></div></section>'''
+
+
 def faq_schema(items):
     import re
     return {"@type": "FAQPage", "mainEntity": [
@@ -577,6 +581,18 @@ service_page(
 
 
 # ---------------- SERVICES HUB ----------------
+services_faq = [
+    ("Which service should I start with?",
+     "It depends on how your customers find you. If they search nearby, like they do for a plumber or an attorney, start with <a href='local-seo-durban.html'>your Google profile and local SEO</a>. If you need enquiries this month, start with <a href='google-ads-durban.html'>Google Ads</a>. Not sure? The free audit will tell you."),
+    ("What do your services cost?",
+     "Our 90-Day Google Growth Plan is R15 000, once off. Websites get a fixed quote and social media gets a monthly quote. For Google Ads, your ad budget goes straight to Google and our fee is separate. You always know the price before we start."),
+    ("Will I really get more customers?",
+     "Nobody honest can promise you a number. We get you in front of people already searching for what you sell. Then we send you a plain report every month, so you can see what it brings in."),
+    ("Do I have to sign a long contract?",
+     "No. We don't lock you in, and you own everything we set up for you."),
+    ("Who will do the work?",
+     "Zusakhe, the founder. You deal directly with him from the first call. <a href='about.html'>Read more about him here</a>."),
+]
 hub = f"""
       <section class="page-hero"><div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Services</span></nav>
@@ -591,11 +607,12 @@ hub = f"""
         <article><span class="service-icon">✎</span><p class="eyebrow">04 · Websites</p><h2>Website design</h2><p>Fast, mobile-friendly websites and upgrades, built to rank on Google and turn visitors into enquiries.</p><ul class="check-list"><li>Custom design for your brand</li><li>Click-to-call, WhatsApp and enquiry forms</li><li>SEO-ready from launch</li><li>Upgrades for existing sites</li></ul><a class="button button-dark" href="website-design-durban.html">Explore website design <span>→</span></a></article>
         <article><span class="service-icon">◎</span><p class="eyebrow">05 · Automation</p><h2>Chatbots &amp; AI</h2><p>Chat assistants for your website and WhatsApp that answer common questions and capture leads, even after hours.</p><ul class="check-list"><li>Website chatbot</li><li>WhatsApp automation</li><li>Lead capture to your inbox</li><li>Ongoing improvements</li></ul><a class="button button-dark" href="chatbot-ai-integration-durban.html">Explore chatbots &amp; AI <span>→</span></a></article>
       </div></div></section>
+      {faq_section(services_faq, "Services <em>FAQs</em>")}
       {cta_band("Start with clarity", "Not sure what your business needs?", "Book a free growth audit and we'll identify the best opportunities for your business.")}
       {contact(preselect="Everything / not sure yet")}"""
 urls.append(page("services.html", "Marketing Services Durban | SEO, Google Ads, Social Media & Websites | ZM Results",
                  "Explore ZM Results services in Durban: SEO and Google rankings, social media management and Google Ads management.",
-                 hub, active="services", schema=[breadcrumb_schema("Services", "services.html")]))
+                 hub, active="services", schema=[breadcrumb_schema("Services", "services.html"), faq_schema(services_faq)]))
 
 # ---------------- ABOUT ----------------
 about_faq = [
@@ -1124,6 +1141,15 @@ PUBLISHED = "2026-11-11"  # date of the first three posts; new posts set their o
 POSTS = [
     {
         "slug": "google-business-profile-guide.html",
+        "updated": "2026-12-29",
+        "faq": [
+            ("Why doesn't my business show up on Google Maps?",
+             "Check three things first. Is your profile verified? Is your main category the right one? How far away is the person searching? After that, it comes down to your reviews and how active your profile is."),
+            ("Is a Google Business Profile really free?",
+             "Yes. Google doesn't charge for it, and you can't pay Google for a better spot in the normal map results. If someone calls and wants money to keep your profile live, put the phone down."),
+            ("Can I have a profile if I work from home?",
+             "Yes, if you meet customers face to face. If you go to them, like most trades do, hide your home address and list the areas you serve."),
+        ],
         "title": "How to Set Up and Optimise Your Google Business Profile",
         "seo_title": "Google Business Profile Guide for Durban Businesses | ZM Results",
         "desc": "A step-by-step guide to setting up and optimising your free Google Business Profile so more local customers find you on Google Search and Maps.",
@@ -1156,6 +1182,15 @@ POSTS = [
     },
     {
         "slug": "how-to-get-more-google-reviews.html",
+        "updated": "2026-12-29",
+        "faq": [
+            ("How many Google reviews do I need?",
+             "There's no magic number. Search for what you do in your area and look at the first three businesses on the map. Those are the ones you have to beat. A few new reviews every month beats twenty in one week and then nothing."),
+            ("Can I get a bad review removed?",
+             "Only if it breaks Google's rules, like spam or a fake review. You can report it from your profile. If it's a real customer with a real complaint, it stays. Reply calmly and fix the problem."),
+            ("Can I give a customer a discount for a review?",
+             "No. Google doesn't allow it, and it can remove those reviews. Ask nicely, send the link and leave the rest to them."),
+        ],
         "title": "How to Get More Google Reviews (Without Breaking the Rules)",
         "seo_title": "How to Get More Google Reviews for Your Business | ZM Results",
         "desc": "Practical, rule-friendly ways for South African small businesses to get more genuine Google reviews and use them to win more customers.",
@@ -1186,6 +1221,15 @@ POSTS = [
     },
     {
         "slug": "seo-vs-google-ads.html",
+        "updated": "2026-12-29",
+        "faq": [
+            ("Which is cheaper, SEO or Google Ads?",
+             "With ads you pay for every click, for as long as you run them. With SEO you pay for the work, and the clicks are free. If you need calls this week, go with ads. If you're thinking about next year, go with SEO."),
+            ("Will Google Ads push up my normal Google ranking?",
+             "No. Google keeps the two apart, so paying for ads doesn't move you up in the unpaid results. Ads do show you which searches bring real enquiries, and that tells you what to work on with SEO."),
+            ("How long does SEO take to work?",
+             "Longer than ads. Our plan runs for 90 days, which gives us time to fix your Google profile and website and get things moving. A busy trade takes longer than a quiet one. Be careful of anyone who promises you page one by next week."),
+        ],
         "title": "SEO vs Google Ads: Which Should Your Small Business Start With?",
         "seo_title": "SEO vs Google Ads for Small Businesses in South Africa | ZM Results",
         "desc": "SEO or Google Ads? A plain-language comparison of cost, speed and long-term value to help South African small businesses decide where to start.",
@@ -1224,6 +1268,15 @@ POSTS = [
     },
     {
         "slug": "how-much-does-seo-cost-south-africa.html",
+        "updated": "2026-12-29",
+        "faq": [
+            ("How much does SEO cost at ZM Results?",
+             "R15 000, once off. That's our 90-Day Google Growth Plan. It covers the SEO audit, your Google Business Profile, your website, your content plan and a monthly report. It isn't a monthly fee."),
+            ("Is cheap SEO worth it?",
+             "Ask what you get for the money. If the answer is hundreds of backlinks and a report you can't read, keep your money. Bad links can hurt you, and you'll pay someone else to clean them up."),
+            ("Can I do my own SEO?",
+             "Yes, some of it. Start with your <a href='google-business-profile-guide.html'>Google Business Profile</a> and ask every customer for a review. It costs you time instead of money. Call someone when you'd rather be on the job."),
+        ],
         "title": "How Much Does SEO Cost in South Africa?",
         "seo_title": "How Much Does SEO Cost in South Africa? | ZM Results",
         "desc": "What affects the price of SEO in South Africa, the common pricing models, what you should get for your money, and the red flags to avoid.",
@@ -1283,6 +1336,15 @@ POSTS = [
     },
     {
         "slug": "how-much-does-a-website-cost-south-africa.html",
+        "updated": "2026-12-29",
+        "faq": [
+            ("How much does a website cost at ZM Results?",
+             "It depends on how many pages you need and what the site has to do. You get a fixed quote in writing before any work starts, so the price doesn't change halfway."),
+            ("Do I need a new website, or can you fix mine?",
+             "Most websites can be fixed. A faster site, a proper phone layout and clearer words get you most of the way for less money. If yours really is past saving, we'll tell you."),
+            ("Who owns the website when it's done?",
+             "You do. Your domain name must be in your business's name too. If a designer won't agree to that, walk away."),
+        ],
         "title": "How Much Does a Website Cost in South Africa?",
         "seo_title": "How Much Does a Website Cost in South Africa? | ZM Results",
         "desc": "What affects website prices in South Africa, the ongoing costs people forget, and how to get a site that actually brings in enquiries.",
@@ -1339,6 +1401,15 @@ POSTS = [
     },
     {
         "slug": "how-much-to-spend-on-google-ads.html",
+        "updated": "2026-12-29",
+        "faq": [
+            ("Why do my Google Ads get clicks but no calls?",
+             "Look at what people typed before they clicked. If your ad shows for \"plumbing jobs\", you're paying for job seekers, so add \"jobs\" as a negative keyword today. Next, check that the ad goes to a page about that exact service, with a number people can tap."),
+            ("Is your management fee part of my ad budget?",
+             "No. Your ad budget goes straight to Google. Our management fee is separate, and you see both before you start."),
+            ("Can I stop my ads whenever I want?",
+             "Yes. You can pause them any day, and the clicks stop too. That's also the weak spot of ads. When you stop paying, the calls stop, so it's worth building your <a href='seo-durban.html'>SEO</a> at the same time."),
+        ],
         "title": "How Much Should a Small Business Spend on Google Ads?",
         "seo_title": "How Much to Spend on Google Ads? | ZM Results",
         "desc": "How Google Ads pricing works, how to work out a sensible starting budget for your small business, and how to make sure every rand is tracked.",
@@ -1395,14 +1466,16 @@ def nice_date(iso):
 
 
 def post_page(p):
+    updated = f' · Updated <time datetime="{p["updated"]}">{nice_date(p["updated"])}</time>' if p.get("updated") else ""
     body = f"""
       <section class="page-hero"><div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="blog.html">Blog</a> / <span>{html.escape(p["title"])}</span></nav>
         <p class="eyebrow">Marketing tips</p>
         <h1 class="post-title">{html.escape(p["title"])}</h1>
-        <p class="post-meta">By <a href="about.html">Zusakhe Mazibu</a>, founder of ZM Results · <time datetime="{p["date"]}">{nice_date(p["date"])}</time> · {p["read"]}</p>
+        <p class="post-meta">By <a href="about.html">Zusakhe Mazibu</a>, founder of ZM Results · <time datetime="{p["date"]}">{nice_date(p["date"])}</time>{updated} · {p["read"]}</p>
       </div></section>
       <section class="section"><div class="container"><article class="post">{p["body"]}</article></div></section>
+      {faq_section(p["faq"]) if p.get("faq") else ""}
       {cta_band("Free growth audit", "Want us to check your business?", "We'll show you how you currently appear on Google and the quickest ways to win more local customers.")}
       {contact()}"""
     schema = [
@@ -1413,6 +1486,8 @@ def post_page(p):
             {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": BASE + "/blog.html"},
             {"@type": "ListItem", "position": 3, "name": p["title"], "item": f"{BASE}/{p['slug']}"}]}]
+    if p.get("faq"):
+        schema.append(faq_schema(p["faq"]))
     urls.append(page(p["slug"], p["seo_title"], p["desc"], body, active="blog", schema=schema))
 
 
@@ -1445,7 +1520,7 @@ PAGE_DATES = {
     "google-ads-durban.html": "2026-12-03",
     "website-design-durban.html": "2026-12-03",
     "chatbot-ai-integration-durban.html": "2026-12-03",
-    "services.html": "2026-12-03",
+    "services.html": "2026-12-29",
     "about.html": "2026-12-27",
     "contact.html": "2026-11-11",
     "privacy-policy.html": "2026-12-05",
