@@ -1487,10 +1487,39 @@ urls.append(page("blog.html", "Marketing Tips Blog for Local Businesses | ZM Res
                  {"@type": "Blog", "name": "ZM Results marketing tips", "url": BASE + "/blog.html", "publisher": {"@id": BASE + "/#business"}}]))
 
 # ---------------- SITEMAP + FAVICON ----------------
-post_dates = {f"{BASE}/{p['slug']}": p.get("updated", p["date"]) for p in POSTS}
-post_dates.update({f"{BASE}/local-seo-durban.html": "2026-12-21", f"{BASE}/seo-durban.html": "2026-12-21"})
-post_dates = {clean_urls(u): d for u, d in post_dates.items()}
-sm = "\n".join(f"  <url><loc>{u}</loc><lastmod>{post_dates.get(u, '2026-11-11')}</lastmod></url>" for u in urls)
+# The day each page's own content last really changed. Update a page's date only when its wording, prices, clients
+# or services change, not for menu, footer or design tweaks. Blog posts use their own "updated" or "date".
+PAGE_DATES = {
+    "index.html": "2026-12-27",
+    "seo-durban.html": "2026-12-21",
+    "local-seo-durban.html": "2026-12-21",
+    "social-media-management-durban.html": "2026-12-03",
+    "google-ads-durban.html": "2026-12-03",
+    "website-design-durban.html": "2026-12-03",
+    "chatbot-ai-integration-durban.html": "2026-12-03",
+    "services.html": "2026-12-03",
+    "about.html": "2026-12-27",
+    "contact.html": "2026-11-11",
+    "privacy-policy.html": "2026-12-05",
+    "terms.html": "2026-12-05",
+    "marketing-agency-umhlanga.html": "2026-11-11",
+    "marketing-agency-ballito.html": "2026-11-11",
+    "marketing-agency-pinetown.html": "2026-11-11",
+    "marketing-agency-pietermaritzburg.html": "2026-11-11",
+    "marketing-agency-chatsworth.html": "2026-12-11",
+    "marketing-agency-hillcrest.html": "2026-12-11",
+    "marketing-agency-queensburgh.html": "2026-12-11",
+    "marketing-agency-umlazi.html": "2026-12-11",
+    "marketing-agency-new-germany.html": "2026-12-11",
+    "marketing-agency-bluff.html": "2026-12-11",
+}
+PAGE_DATES.update({p["slug"]: p.get("updated", p["date"]) for p in POSTS})
+PAGE_DATES["blog.html"] = max(p["date"] for p in POSTS)  # the blog list changes when a post is added
+page_dates = {clean_urls(f"{BASE}/{f}"): d for f, d in PAGE_DATES.items()}
+missing = [u for u in urls if u not in page_dates]
+if missing:
+    raise SystemExit(f"Add a date to PAGE_DATES for: {missing}")
+sm = "\n".join(f"  <url><loc>{u}</loc><lastmod>{page_dates[u]}</lastmod></url>" for u in urls)
 (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
 (SITE / "CNAME").write_text("zmresults.co.za\n")
 print("built:", sorted(p.name for p in SITE.iterdir()))
